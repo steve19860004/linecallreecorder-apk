@@ -416,9 +416,9 @@ internal fun AboutSection(
         // Optional "support development" link. Opens the Support dialog (Ko-fi and PayPal); both open in the browser.
         NavigationRow(
             icon = Icons.Filled.Favorite,
-            label = stringResource(R.string.settings_support_label),
-            value = stringResource(R.string.settings_support_value),
-            supporting = stringResource(R.string.settings_support_supporting),
+            label = "☕ 支持開發・回報問題",
+            value = "請開發者喝杯咖啡",
+            supporting = "贊助、回報 bug 或提建議；在瀏覽器開啟",
             onClick = { showSupportDialog = true }
         )
 

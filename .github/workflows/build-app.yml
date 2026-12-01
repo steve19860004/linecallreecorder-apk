@@ -58,7 +58,7 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease -PversionName=5.0.0 -PversionCode=$((50000 + ${{ github.run_number }})) -PciBuildNumber=${{ github.run_number }} --no-daemon --stacktrace
+        run: ./gradlew :app:assembleRelease -PversionName=5.1.0 -PversionCode=$((50000 + ${{ github.run_number }})) -PciBuildNumber=${{ github.run_number }} --no-daemon --stacktrace
 
       - name: Collect APK
         run: |

@@ -35,3 +35,10 @@ LINE 通話錄音 Android App。
 ### 安裝
 
 下載 [LineCallRecorder.apk](LineCallRecorder.apk)（或到 Releases 頁面下載），在手機上安裝。需先安裝並啟動 Shizuku。
+
+## ☕ 支持開發・回報問題
+
+本工具永久免費、不鎖功能，大部分改進來自網友回報。
+
+- 覺得好用：[請開發者喝杯咖啡](https://steve19860004.github.io/timeline-macrodroid-guide/support.html?app=linerec)
+- 遇到問題或想要新功能：[回報 bug／提建議](https://github.com/steve19860004/linecallreecorder-apk/issues/new/choose)（請附上機型、系統版本與操作步驟）

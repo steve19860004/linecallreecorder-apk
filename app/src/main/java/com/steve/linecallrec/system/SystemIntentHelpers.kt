@@ -183,6 +183,16 @@ fun Context.openKofi() {
     launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = KOFI_SUPPORT_URL.toUri() })
 }
 
+/** 打開本 App 的「支持開發」頁（教學站共用支持頁）。 */
+fun Context.openAppSupport() {
+    launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = "https://steve19860004.github.io/timeline-macrodroid-guide/support.html?app=linerec".toUri() })
+}
+
+/** 打開本 App 的 GitHub 回報頁（bug／功能建議）。 */
+fun Context.openAppIssues() {
+    launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = "https://github.com/steve19860004/linecallreecorder-apk/issues/new/choose".toUri() })
+}
+
 /** Opens the maintainer's PayPal page in the browser. The alternative to [openKofi], not a successor. */
 fun Context.openPayPal() {
     launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = PAYPAL_SUPPORT_URL.toUri() })

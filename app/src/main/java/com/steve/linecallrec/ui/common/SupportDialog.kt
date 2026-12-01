@@ -23,7 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.steve.linecallrec.R
 import com.steve.linecallrec.system.openKofi
-import com.steve.linecallrec.system.openPayPal
+import com.steve.linecallrec.system.openAppIssues
+import com.steve.linecallrec.system.openAppSupport
 
 /**
  * Where to donate, asked once rather than assumed.
@@ -47,38 +48,35 @@ fun SupportDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.support_appeal_title)) },
-        text = { Text(stringResource(R.string.support_appeal_body)) },
+        title = { Text("支持開發 ☕") },
+        text = {
+            Text(
+                "LINE 通話錄音永久免費、不鎖功能，大部分改進來自網友回報。覺得好用的話，歡迎請開發者喝杯咖啡，讓工具繼續更新。\n\n" +
+                    "遇到問題也歡迎回報（附上手機型號與 Android 版本）。\n\n" +
+                    "本 App 以 CallVault（GPLv3）為基礎改作，也可以支持原作者。"
+            )
+        },
         confirmButton = {
             Box {
-                TextButton(onClick = { menuOpen = true }) {
-                    Text(stringResource(R.string.support_donate))
-                }
+                TextButton(onClick = { menuOpen = true }) { Text("支持／回報") }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    SUPPORT_OPTIONS.forEach { option ->
-                        val label = stringResource(
-                            when (option) {
-                                SupportOption.KOFI -> R.string.support_kofi
-                                SupportOption.PAYPAL -> R.string.support_paypal
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(label) },
-                            onClick = {
-                                menuOpen = false
-                                onDismiss()
-                                when (option) {
-                                    SupportOption.KOFI -> context.openKofi()
-                                    SupportOption.PAYPAL -> context.openPayPal()
-                                }
-                            },
-                        )
-                    }
+                    DropdownMenuItem(
+                        text = { Text("☕ 支持本 App（台灣轉帳等）") },
+                        onClick = { menuOpen = false; onDismiss(); context.openAppSupport() },
+                    )
+                    DropdownMenuItem(
+                        text = { Text("🐞 回報 bug／提建議") },
+                        onClick = { menuOpen = false; onDismiss(); context.openAppIssues() },
+                    )
+                    DropdownMenuItem(
+                        text = { Text("支持原作者 CallVault（Ko-fi）") },
+                        onClick = { menuOpen = false; onDismiss(); context.openKofi() },
+                    )
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.support_not_now)) }
+            TextButton(onClick = onDismiss) { Text("下次再說") }
         },
     )
 }
