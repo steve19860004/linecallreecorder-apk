@@ -400,6 +400,27 @@
                 android:value="On-device transcription and summarisation of the user's own call recordings, and copying a speech or summary model file the user picked into or out of the app." />
         </service>
 
+        <!-- 黑盒子：記錄 App 什麼時候、為什麼被關掉（說明見 BlackBox.java） -->
+        <provider
+            android:name="tw.local.blackbox.BlackBox$Init"
+            android:authorities="${applicationId}.blackbox"
+            android:exported="true" />
+        <activity
+            android:name="tw.local.blackbox.BlackBox$Screen"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:exported="false"
+            android:label="黑盒子"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+        <!-- 自動恢復：使用者打開後才會啟用（說明見 Guard.java） -->
+        <receiver
+            android:name="tw.local.blackbox.Guard$Tick"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

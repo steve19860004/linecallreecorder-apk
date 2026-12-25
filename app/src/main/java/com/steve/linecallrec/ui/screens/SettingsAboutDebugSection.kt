@@ -422,6 +422,16 @@ internal fun AboutSection(
             onClick = { showSupportDialog = true }
         )
 
+        SettingsDivider()
+
+        NavigationRow(
+            icon = Icons.Filled.ContentCopy,
+            label = "🛟 黑盒子・自動恢復",
+            value = "查為什麼失效",
+            supporting = "看 App 什麼時候、為什麼被系統關掉，也可以打開互相守護",
+            onClick = { tw.local.blackbox.BlackBox.open(context) }
+        )
+
         Row(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
