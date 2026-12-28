@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.common
 
+import com.steve.linecallrec.data.Features
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -74,7 +75,7 @@ fun CallShareSheet(
                 modifier = Modifier.padding(bottom = 8.dp),
             )
             val asFiles = CallSharePlan.asFiles(ticks)
-            SharePart.entries.forEach { part ->
+            SharePart.entries.filter { Features.TRANSCRIPTION || it == SharePart.RECORDING }.forEach { part ->
                 val isAvailable = part in available
                 ShareTick(
                     label = stringResource(labelOf(part)),

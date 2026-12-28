@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">از من بپرس: نگه دارم یا حذف کنم</string>
     <string name="settings_after_call_mode_keep_desc">هر ضبط نگه داشته می‌شود، مثل همیشه.</string>
     <string name="settings_after_call_mode_ask_desc">پس از هر تماس ضبط‌شده، یک اعلان می‌پرسد آن را نگه می‌دارید یا نه. تا وقتی پاسخ ندهید، به Drive کپی نمی‌شود و خودکار رونویسی نمی‌شود.</string>
-    <string name="settings_after_call_needs_notifications">پرسیدن به اعلان‌های CallVault نیاز دارد. آن‌ها را مجاز کنید تا پرسیدن روشن شود.</string>
+    <string name="settings_after_call_needs_notifications">پرسیدن به اعلان‌های LineCallRecorder نیاز دارد. آن‌ها را مجاز کنید تا پرسیدن روشن شود.</string>
     <string name="settings_after_call_style_label">نحوهٔ پرسیدن</string>
     <string name="settings_after_call_style_notification">اعلان</string>
     <string name="settings_after_call_style_popup">پنجرهٔ بازشو روی صفحه</string>

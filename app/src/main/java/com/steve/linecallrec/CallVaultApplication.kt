@@ -9,6 +9,7 @@
 
 package com.steve.linecallrec
 
+import com.steve.linecallrec.data.Features
 import com.steve.linecallrec.services.recording.aftercall.AfterCallDecision
 import android.app.Application
 import com.steve.linecallrec.system.storage.CutOffRescueWorker
@@ -70,7 +71,8 @@ class CallVaultApplication : Application() {
         // one would delete the other. Off the main thread: this touches the filesystem.
         Thread {
             runCatching {
-                val keep = TranscriptionModel.entries.map { it.fileName }.toSet() +
+                // Nothing here can use a model any more; one downloaded by an earlier build is up to 2.6 GB.
+                val keep = if (!Features.TRANSCRIPTION) emptySet() else TranscriptionModel.entries.map { it.fileName }.toSet() +
                     SummaryModel.entries.map { it.fileName }.toSet()
                 val freed = ModelRepository.pruneOrphans(ModelRepository.modelsDir(applicationContext), keep)
                 if (freed > 0L) AppLogger.i(TAG, "Reclaimed $freed bytes of superseded model files")

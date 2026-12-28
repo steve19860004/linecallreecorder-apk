@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.summary
 
+import com.steve.linecallrec.data.Features
 import android.content.Context
 import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
@@ -47,6 +48,7 @@ object SummaryScheduler {
      * mutex, and two models will not fit in memory together.
      */
     fun runNow(context: Context, displayName: String, model: SummaryModel = SummaryModel.DEFAULT) {
+        if (!Features.TRANSCRIPTION) return
         val request = OneTimeWorkRequestBuilder<SummaryWorker>()
             .setInputData(
                 workDataOf(

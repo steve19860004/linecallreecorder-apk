@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voip_apps_hint">一开始只录 LINE。想录其他 App 的通话，再打开它的开关。不能录音的 App 不会列出来，因为它们没办法打这种电话。</string>
+    <string name="settings_voip_recording_description">录下 LINE 里的通话，也可以在下面另外选择其他 App。有些 App 会挡录音，要实际通话才知道。</string>
+    <string name="settings_fork_attribution">以 CallVault 为基础改作（源自 ShizuCallRecorder）</string>
+    <string name="uni_apps_none">没有打开任何 App，App 通话都不会录</string>
+    <string name="uni_near_boost_label">自动拉大自己的声音</string>
+    <string name="uni_near_boost_desc">LINE 通话时，麦克风收到的自己会比对方小声很多。打开后会自动拉到差不多大声，并尽量不放大环境杂音。</string>
+    <string name="uni_guide_title">%1$s 设置步骤</string>
+    <string name="uni_guide_show">展开</string>
+    <string name="uni_guide_hide">收起</string>
+    <string name="uni_guide_old_android">这支手机是 Android 13 以下，系统不开放免 Root 录 LINE 通话里对方的声音，需要 Android 14 以上。</string>
+    <string name="uni_guide_open_dev">打开开发者选项</string>
+    <string name="uni_guide_open_app_info">打开本 App 的设置（自动启动、省电）</string>
+    <string name="uni_guide_open_recorder">打开内置录音机</string>
+    <string name="uni_guide_no_recorder">找不到内置录音机，请从桌面找「录音机」。</string>
+    <string name="uni_brand_xiaomi">小米／Redmi／POCO</string>
+    <string name="uni_brand_vivo">vivo／iQOO</string>
+    <string name="uni_brand_oppo">OPPO／一加／realme</string>
+    <string name="uni_brand_samsung">三星</string>
+    <string name="uni_brand_other">这支手机</string>
+    <string name="uni_step_dev_options">到「设置 › 关于手机」，连点 7 次版本号，打开开发者选项。</string>
+    <string name="uni_step_debugging">连上 Wi-Fi，在开发者选项打开「USB 调试」和「无线调试」。</string>
+    <string name="uni_step_pair">照本 App 设置页的配对步骤做：选「使用配对码配对设备」，把 6 位数字填进本 App 的通知。</string>
+    <string name="uni_step_xiaomi_security">开发者选项里如果有「USB 调试（安全设置）」，也打开。有些机型会要求先插 SIM 卡或登录小米帐号；打不开就先往下做，看能不能用。</string>
+    <string name="uni_step_xiaomi_autostart">在本 App 的设置里打开「自动启动」，省电策略选「无限制」，再到最近使用的 App 画面把本 App 锁住。</string>
+    <string name="uni_step_vivo_recorder">打开内置录音机，在它的设置里打开「App 通话录音」（应用内通话录音）。没开的话只会录到自己。</string>
+    <string name="uni_step_vivo_overseas">国际版 vivo／iQOO 没有「App 通话录音」开关，通常录不到对方的声音。</string>
+    <string name="uni_step_vivo_background">在本 App 的设置里允许自动启动和后台高耗电，并且不要用「一键清理」清掉本 App。</string>
+    <string name="uni_step_oppo_monitor">在开发者选项打开「停用权限监控」（有些机型叫「停用系统优化」）。</string>
+    <string name="uni_step_oppo_background">在本 App 的设置里允许自动启动和背景活动。</string>
+    <string name="uni_step_samsung_background">在本 App 的设置 › 电池，选「不受限制」。</string>
+    <string name="uni_step_other_background">在本 App 的设置里允许自动启动、省电选不限制（手机有这些选项的话）。</string>
+    <string name="uni_step_reboot">手机每次重开机后，要连上 Wi-Fi 一次，才能继续录。</string>
+    <string name="uni_test_title">LINE 录音测试</string>
+    <string name="uni_test_how">用 LINE 打一通约 20 秒的电话，两边都讲几句话。挂断后回到这里，就会显示双方有没有录到。</string>
+    <string name="uni_test_open_line">打开 LINE</string>
+    <string name="uni_test_no_line">这支手机找不到 LINE。</string>
+    <string name="uni_verdict_both">双方都有录到</string>
+    <string name="uni_verdict_only_me">只录到自己，没录到对方</string>
+    <string name="uni_verdict_only_other">只录到对方，没录到自己</string>
+    <string name="uni_verdict_nothing">两边都没录到声音</string>
+    <string name="uni_verdict_too_short">通话太短，还看不出来</string>
+    <string name="uni_test_sides">自己：%1$s　对方：%2$s</string>
+    <string name="uni_test_heard">有声音</string>
+    <string name="uni_test_silent">没声音</string>
+    <string name="uni_test_boosted">自己的声音已自动拉大约 %1$d dB。</string>
+    <string name="uni_test_when">上次通话：%1$s，%2$d 秒</string>
+    <string name="uni_advice_only_me">重新打开本 App 再打一次。还是没有对方声音的话，表示这支手机或这版 LINE 挡住了录音。</string>
+    <string name="uni_advice_only_other">可能是别的 App 占用了麦克风。先关掉其他录音 App、确认通话时没有按静音，再打一次。</string>
+    <string name="uni_advice_vivo_china">请打开内置录音机的「App 通话录音」（应用内通话录音），再打一次。</string>
+    <string name="uni_advice_vivo_overseas">国际版 vivo／iQOO 会挡住对方的声音，而且没有开关可以打开。</string>
+    <string name="whatsnew_520_title">通用版</string>
+    <string name="disclaimer_body">
+        使用本 App，表示你已阅读并了解以下内容。\n\n
+        【录音与法律】\n
+        各地对通话录音的规定不同，有些地方必须先取得所有通话者同意。本 App 不会替你告知对方或征求同意，请自行确认并遵守当地法律。因使用本 App 造成的法律后果，开发者与贡献者不负责。以上不是法律意见，有疑问请询问法律专业人士。\n\n
+        【可能录不到的情况】\n
+        手机厂牌、系统更新或 LINE 更新，都可能让录音失败、只录到一方，或意外开始／继续录音。请先测试，重要通话不要只依赖本 App；发现不符合当地法律的情况，请立即停止使用。\n\n
+        【授权】\n
+        本 App 以 CallVault 为基础改作，CallVault 源自 ShizuCallRecorder（https://github.com/kitsumed/ShizuCallRecorder）。\n
+        Copyright © 2026 Kitsumed (Med) (ShizuCallRecorder)\n
+        Copyright © 2026 The CallVault Authors\n\n
+        本程序是自由软件，依 GNU 通用公共授权条款第 3 版（或更新版本）及其第 7 条附加条款散布，你可以依该条款再散布或修改。本程序不提供任何担保，包括适售性或特定用途适用性的默示担保。完整条款请见随附的 LICENSE 档或 https://www.gnu.org/licenses/ 。英文原文为准。
+    </string>
+    <string-array name="whatsnew_520_items">
+        <item>添加繁体中文</item>
+        <item>LINE 通话里自己的声音会自动拉大，和对方差不多</item>
+        <item>缺省只录 LINE，其他 App 要自己打开</item>
+        <item>依手机厂牌显示设置步骤</item>
+        <item>LINE 录音测试：直接告诉你双方有没有录到</item>
+        <item>移除语音转文本和 AI 摘要，App 变小很多</item>
+    </string-array>
+</resources>

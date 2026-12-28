@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.screens
 
+import com.steve.linecallrec.data.Features
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -131,6 +132,7 @@ fun HubScreen(
                         onClick = { onOpenSection(HomeSection.Recordings) },
                     )
                 }
+                if (Features.TRANSCRIPTION) {
                 item {
                     HubCard(
                         icon = Icons.AutoMirrored.Filled.Article,
@@ -141,6 +143,8 @@ fun HubScreen(
                         onClick = { onOpenSection(HomeSection.Transcripts) },
                     )
                 }
+                }
+                if (Features.TRANSCRIPTION) {
                 item {
                     HubCard(
                         icon = Icons.Filled.AutoAwesome,
@@ -151,21 +155,6 @@ fun HubScreen(
                         onClick = { onOpenSection(HomeSection.Summaries) },
                     )
                 }
-                // Last, and only while the user has not tucked it away: an invitation is worth one cell of a
-                // screen they open every day, and worth none at all once they have taken it up. Long-press
-                // moves it to the pill beside Support rather than hiding it, so it is still one tap away.
-                if (!communityTucked) {
-                    item {
-                        HubCard(
-                            icon = Icons.AutoMirrored.Filled.Send,
-                            accent = brand.accent,
-                            count = stringResource(R.string.home_hub_community_eyebrow),
-                            title = stringResource(R.string.home_hub_community_title),
-                            body = stringResource(R.string.home_hub_community_body),
-                            onClick = onOpenCommunity,
-                            onLongClick = onTuckCommunity,
-                        )
-                    }
                 }
             }
         }

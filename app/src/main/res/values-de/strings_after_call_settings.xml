@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Fragen: behalten oder löschen</string>
     <string name="settings_after_call_mode_keep_desc">Jede Aufnahme wird behalten, wie bisher.</string>
     <string name="settings_after_call_mode_ask_desc">Nach jedem aufgenommenen Anruf fragt eine Benachrichtigung, ob du sie behalten willst. Bis du antwortest, wird sie weder in Drive kopiert noch automatisch transkribiert.</string>
-    <string name="settings_after_call_needs_notifications">Zum Fragen braucht CallVault Benachrichtigungen. Erlaube sie, dann wird Fragen eingeschaltet.</string>
+    <string name="settings_after_call_needs_notifications">Zum Fragen braucht LineCallRecorder Benachrichtigungen. Erlaube sie, dann wird Fragen eingeschaltet.</string>
     <string name="settings_after_call_style_label">Wie fragen</string>
     <string name="settings_after_call_style_notification">Benachrichtigung</string>
     <string name="settings_after_call_style_popup">Pop-up über dem Bildschirm</string>

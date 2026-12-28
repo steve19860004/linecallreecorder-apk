@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.transcription
 
+import com.steve.linecallrec.data.Features
 import android.content.Context
 import android.os.BatteryManager
 import androidx.work.Constraints
@@ -52,6 +53,7 @@ object TranscriptionScheduler {
      * (re)schedules a daily run anchored to the configured HH:mm.
      */
     fun apply(context: Context) {
+        if (!Features.TRANSCRIPTION) { WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME); return }
         val prefs = AppPreferences(context)
         val mode = prefs.getTranscriptionMode()
         val workManager = WorkManager.getInstance(context)
@@ -114,6 +116,7 @@ object TranscriptionScheduler {
         /** A per-run engine (#72 "transcribe again"); null uses the setting. Only reaches a named recording. */
         service: TranscriptionService? = null,
     ) {
+        if (!Features.TRANSCRIPTION) return
         val request = OneTimeWorkRequestBuilder<TranscriptionWorker>()
             .apply {
                 if (displayName != null) {
@@ -186,6 +189,7 @@ object TranscriptionScheduler {
      * be transcribed at all.
      */
     fun transcribeAfterCallIfEnabled(context: Context, displayName: String) {
+        if (!Features.TRANSCRIPTION) return
         val prefs = AppPreferences(context)
         val mode = prefs.getTranscriptionMode()
         if (!mode.transcribesOnCallEnd) {

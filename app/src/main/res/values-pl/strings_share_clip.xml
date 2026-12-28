@@ -40,6 +40,6 @@
     <string name="share_clip_busy">Transkrypcja jest zajęta inną rozmową. Udostępnij bez tekstu albo spróbuj ponownie, gdy skończy.</string>
     <string name="share_clip_not_set_up">Transkrypcja nie jest jeszcze skonfigurowana. Pobierz model albo dodaj swoją usługę w Ustawieniach.</string>
     <string name="share_clip_transcribe_failed">Tym razem transkrypcja się nie udała. Udostępnić bez tekstu?</string>
-    <string name="share_clip_unsupported">Fragment można udostępnić tylko z własnych nagrań CallVault, nie z tego zaimportowanego pliku.</string>
+    <string name="share_clip_unsupported">Fragment można udostępnić tylko z własnych nagrań LineCallRecorder, nie z tego zaimportowanego pliku.</string>
     <string name="share_clip_chooser">Udostępnij część nagrania</string>
 </resources>

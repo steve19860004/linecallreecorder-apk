@@ -268,7 +268,7 @@ fun SettingsScreen(
             )
         }
     }
-    val onExportSettings = { exportSettingsLauncher.launch("CallVault-settings-${java.time.LocalDate.now()}.json") }
+    val onExportSettings = { exportSettingsLauncher.launch("LineCallRecorder-settings-${java.time.LocalDate.now()}.json") }
     val onImportSettings = { importSettingsLauncher.launch(arrayOf("application/json", "text/*")) }
 
     CompositionLocalProvider(LocalPrivilegedMode provides privilegedMode) {

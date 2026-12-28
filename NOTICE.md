@@ -1,5 +1,9 @@
 # CallVault
 
+> LineCallRecorder is a modified fork of CallVault (https://github.com/madkongo/CallVault), itself a fork of
+> ShizuCallRecorder. Modified by steve19860004 since 2026-11-26; changes are listed in the git history. Not
+> endorsed by or affiliated with either project.
+
 CallVault is a modified fork of ShizuCallRecorder
 (https://github.com/kitsumed/ShizuCallRecorder), Copyright (C) kitsumed (Med),
 licensed under GNU GPL-3.0 with additional Section 7 terms (see LICENSE).

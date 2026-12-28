@@ -37,7 +37,7 @@ object UpdateManager {
      */
     private fun downloadFile(context: Context, tag: String): File {
         val safeTag = tag.replace(Regex("[^A-Za-z0-9._-]"), "_")
-        return File(File(context.cacheDir, DOWNLOAD_DIR), "CallVault-$safeTag.apk")
+        return File(File(context.cacheDir, DOWNLOAD_DIR), "LineCallRecorder-$safeTag.apk")
     }
 
     /** Deletes any partial/complete downloads in the cache other than [keep]. */

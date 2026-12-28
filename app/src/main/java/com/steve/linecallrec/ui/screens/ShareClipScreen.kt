@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.screens
 
+import com.steve.linecallrec.data.Features
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -347,6 +348,7 @@ internal fun ShareClipScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (Features.TRANSCRIPTION) {
             TranscriptChoice(
                 include = includeText,
                 onInclude = { includeText = it },
@@ -356,6 +358,7 @@ internal fun ShareClipScreen(
                 source = source,
                 onSource = { source = it },
             )
+            }
         }
     }
 }

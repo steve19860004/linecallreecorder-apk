@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uni_apps_none">No app is on, so no app call will be recorded</string>
+    <string name="uni_near_boost_label">Raise my own voice</string>
+    <string name="uni_near_boost_desc">In app calls the microphone picks you up much quieter than the other person. This brings your voice up to about the same level, without raising the room noise as much.</string>
+    <string name="uni_guide_title">Setup for %1$s</string>
+    <string name="uni_guide_show">Show</string>
+    <string name="uni_guide_hide">Hide</string>
+    <string name="uni_guide_old_android">This phone runs Android 13 or older. The system does not let any app without root record the other person in a LINE call. Android 14 or newer is needed.</string>
+    <string name="uni_guide_open_dev">Open Developer options</string>
+    <string name="uni_guide_open_app_info">Open this app\'s settings (auto-start, battery)</string>
+    <string name="uni_guide_open_recorder">Open the built-in Recorder</string>
+    <string name="uni_guide_no_recorder">The built-in Recorder was not found. Look for \"Recorder\" on the home screen.</string>
+    <string name="uni_brand_xiaomi">Xiaomi / Redmi / POCO</string>
+    <string name="uni_brand_vivo">vivo / iQOO</string>
+    <string name="uni_brand_oppo">OPPO / OnePlus / realme</string>
+    <string name="uni_brand_samsung">Samsung</string>
+    <string name="uni_brand_other">this phone</string>
+    <string name="uni_step_dev_options">Settings › About phone: tap the version (build number) 7 times to unlock Developer options.</string>
+    <string name="uni_step_debugging">Connect to Wi-Fi. In Developer options, turn on USB debugging and Wireless debugging.</string>
+    <string name="uni_step_pair">Follow the pairing step on this app\'s setup page: choose \"Pair device with pairing code\" and type the 6 digits into this app\'s notification.</string>
+    <string name="uni_step_xiaomi_security">If Developer options has \"USB debugging (Security settings)\", turn it on too. Some phones ask for a SIM card or a Mi account first; if it will not turn on, continue and see whether it works.</string>
+    <string name="uni_step_xiaomi_autostart">In this app\'s settings, turn on Auto-start and set the battery saver to No restrictions. Then lock this app in the recent-apps screen.</string>
+    <string name="uni_step_vivo_recorder">Open the built-in Recorder and turn on \"In-app call recording\". Without it only your own voice is recorded.</string>
+    <string name="uni_step_vivo_overseas">Overseas vivo / iQOO firmware has no \"In-app call recording\" switch, so the other person usually cannot be recorded.</string>
+    <string name="uni_step_vivo_background">In this app\'s settings, allow auto-start and high background power use. Do not use one-tap clean-up on this app.</string>
+    <string name="uni_step_oppo_monitor">In Developer options, turn on \"Disable permission monitoring\" (or \"Disable system optimization\").</string>
+    <string name="uni_step_oppo_background">In this app\'s settings, allow auto-launch and background activity.</string>
+    <string name="uni_step_samsung_background">In this app\'s settings › Battery, choose Unrestricted.</string>
+    <string name="uni_step_other_background">In this app\'s settings, allow auto-start and unrestricted battery use, if the phone has them.</string>
+    <string name="uni_step_reboot">After every restart, let the phone join Wi-Fi once so recording can start again.</string>
+    <string name="uni_test_title">LINE recording test</string>
+    <string name="uni_test_how">Call someone on LINE for about 20 seconds and have both of you say a few words. After hanging up, come back here to see whether both sides were recorded.</string>
+    <string name="uni_test_open_line">Open LINE</string>
+    <string name="uni_test_no_line">LINE was not found on this phone.</string>
+    <string name="uni_verdict_both">Both sides were recorded</string>
+    <string name="uni_verdict_only_me">Only you were recorded</string>
+    <string name="uni_verdict_only_other">Only the other person was recorded</string>
+    <string name="uni_verdict_nothing">Neither side was recorded</string>
+    <string name="uni_verdict_too_short">The call was too short to tell</string>
+    <string name="uni_test_sides">You: %1$s   Other person: %2$s</string>
+    <string name="uni_test_heard">heard</string>
+    <string name="uni_test_silent">silent</string>
+    <string name="uni_test_boosted">Your voice was raised by about %1$d dB.</string>
+    <string name="uni_test_when">Last app call: %1$s, %2$d seconds</string>
+    <string name="uni_advice_only_me">Restart this app and call again. If the other person is still silent, this phone or this LINE version blocks recording.</string>
+    <string name="uni_advice_only_other">Another app may have been using the microphone. Close other recorders, check that you were not muted, and call again.</string>
+    <string name="uni_advice_vivo_china">Open the built-in Recorder, turn on \"In-app call recording\", then call again.</string>
+    <string name="uni_advice_vivo_overseas">Overseas vivo / iQOO firmware blocks the other person\'s voice and has no switch to allow it.</string>
+    <string name="whatsnew_520_title">Universal version</string>
+    <string-array name="whatsnew_520_items">
+        <item>Traditional Chinese added</item>
+        <item>Your own voice in LINE calls is raised to about the other person\'s level</item>
+        <item>Only LINE is recorded until you choose other apps</item>
+        <item>Setup steps for your phone\'s brand</item>
+        <item>LINE recording test: shows whether both sides were recorded</item>
+        <item>Speech-to-text and AI summaries removed; the app is much smaller</item>
+    </string-array>
+</resources>

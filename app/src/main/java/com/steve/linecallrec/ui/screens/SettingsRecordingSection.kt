@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -295,7 +294,7 @@ internal fun IgnoreContactsOptions(
 internal fun VoipAppPicker(prefs: AppPreferences) {
     val context = LocalContext.current
     var apps by remember { mutableStateOf<List<CallingApp>?>(null) }
-    var excluded by remember { mutableStateOf(prefs.getVoipExcludedPackages()) }
+    var recorded by remember { mutableStateOf(prefs.getVoipRecordedPackages()) }
     var expanded by remember { mutableStateOf(false) }
 
     // Re-read on coming back: a calling app installed while away should be in the list.
@@ -309,13 +308,8 @@ internal fun VoipAppPicker(prefs: AppPreferences) {
         label = stringResource(R.string.settings_voip_apps_label),
         description = when {
             loaded == null -> stringResource(R.string.settings_voip_apps_loading)
-            excluded.isEmpty() -> stringResource(R.string.settings_voip_apps_all)
-            // pluralStringResource, not stringResource: the English text used to read "app(s)",
-            // which four translators copied verbatim and Polish and Russian could not express at all
-            // — they need three and four forms respectively for the same sentence.
-            else -> pluralStringResource(
-                R.plurals.settings_voip_apps_some, excluded.size, excluded.size
-            )
+            else -> loaded.filter { it.packageName in recorded }.joinToString("、") { it.label }
+                .ifBlank { stringResource(R.string.uni_apps_none) }
         },
         checked = expanded,
         enabled = loaded != null,
@@ -335,15 +329,30 @@ internal fun VoipAppPicker(prefs: AppPreferences) {
             loaded?.forEach { app ->
                 SettingsToggleRow(
                     label = app.label,
-                    checked = app.packageName !in excluded,
+                    checked = app.packageName in recorded,
                     onCheckedChange = { record ->
-                        excluded = VoipAppPolicy.withRecording(excluded, app.packageName, record)
-                        prefs.setVoipExcludedPackages(excluded)
+                        recorded = VoipAppPolicy.withRecording(recorded, app.packageName, record)
+                        prefs.setVoipRecordedPackages(recorded)
                     }
                 )
             }
         }
     }
+}
+
+/** Raise the user's own voice in app calls to the other party's level (NearLeveler). */
+@Composable
+internal fun NearBoostRow(preferences: AppPreferences) {
+    var isOn by remember { mutableStateOf(preferences.isNearBoostEnabled()) }
+    SettingsToggleRow(
+        label = stringResource(R.string.uni_near_boost_label),
+        description = stringResource(R.string.uni_near_boost_desc),
+        checked = isOn,
+        onCheckedChange = {
+            isOn = it
+            preferences.setNearBoostEnabled(it)
+        },
+    )
 }
 
 private const val CHANNELS_MONO = "mono"

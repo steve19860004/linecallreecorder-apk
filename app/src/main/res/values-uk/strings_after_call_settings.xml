@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Питати: зберегти чи видалити</string>
     <string name="settings_after_call_mode_keep_desc">Кожен запис зберігається, як і раніше.</string>
     <string name="settings_after_call_mode_ask_desc">Після кожного записаного дзвінка сповіщення питає, чи зберегти запис. Доки ви не відповісте, він не копіюється на Drive і не розшифровується автоматично.</string>
-    <string name="settings_after_call_needs_notifications">Щоб питати, CallVault потрібні сповіщення. Дозвольте їх, і питання ввімкнеться.</string>
+    <string name="settings_after_call_needs_notifications">Щоб питати, LineCallRecorder потрібні сповіщення. Дозвольте їх, і питання ввімкнеться.</string>
     <string name="settings_after_call_style_label">Як питати</string>
     <string name="settings_after_call_style_notification">Сповіщення</string>
     <string name="settings_after_call_style_popup">Вікно поверх екрана</string>

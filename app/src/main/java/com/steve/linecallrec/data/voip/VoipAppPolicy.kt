@@ -15,28 +15,28 @@ package com.steve.linecallrec.data.voip
  * two-party-consent country, a personal app on a shared phone. Until this, VoIP recording was one
  * global switch — on for everything or off for everything.
  *
- * **Stored as exclusions, presented as a whitelist.** The UI shows every app with a switch that is
- * on by default, which reads as "choose what gets recorded". Underneath, only the apps turned *off*
- * are stored. That asymmetry is deliberate and load-bearing: an allow-list stored literally would
- * start out empty, and an empty allow-list means "record nothing" — every existing user would
- * silently stop recording app calls the moment they upgraded, with a screen that looked fine.
+ * Stored as the apps that ARE recorded, starting with LINE alone ([DEFAULT_RECORDED]): this app exists for
+ * LINE calls, and another messenger should only be recorded once the user has asked for it. The default is
+ * never empty, so an install that has not touched the list still records what it is for.
  */
 object VoipAppPolicy {
+
+    const val LINE_PACKAGE = "jp.naver.line.android"
+
+    val DEFAULT_RECORDED: Set<String> = setOf(LINE_PACKAGE)
 
     /**
      * Whether a call owned by [packageName] should be recorded.
      *
-     * **An unidentified app is recorded.** When the audio owner cannot be resolved to a package we
-     * cannot honour an exclusion, and the two ways of being wrong are not equal: an unwanted
-     * recording can be deleted in one tap, while a call that was never recorded is gone. Failing
-     * open is the recoverable direction, and it is also what the app did before this existed.
+     * **An unidentified app is recorded.** The two ways of being wrong are not equal: an unwanted recording can
+     * be deleted in one tap, while a call that was never recorded is gone.
      */
-    fun shouldRecord(packageName: String?, excluded: Set<String>): Boolean {
+    fun shouldRecord(packageName: String?, recorded: Set<String>): Boolean {
         if (packageName.isNullOrBlank()) return true
-        return packageName !in excluded
+        return packageName in recorded
     }
 
-    /** The exclusion set with [packageName] recorded or not, for a switch being flipped. */
-    fun withRecording(excluded: Set<String>, packageName: String, record: Boolean): Set<String> =
-        if (record) excluded - packageName else excluded + packageName
+    /** The recorded set with [packageName] in it or not, for a switch being flipped. */
+    fun withRecording(recorded: Set<String>, packageName: String, record: Boolean): Set<String> =
+        if (record) recorded + packageName else recorded - packageName
 }

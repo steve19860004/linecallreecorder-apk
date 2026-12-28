@@ -17,6 +17,8 @@ import com.steve.linecallrec.integrations.scrcpy.ScrcpyAudioCodec
 import com.steve.linecallrec.integrations.scrcpy.ScrcpyAudioSource
 import com.steve.linecallrec.data.StorageTarget
 import com.steve.linecallrec.data.SyncScheduleMode
+import com.steve.linecallrec.data.voip.CallCheck
+import com.steve.linecallrec.data.voip.VoipAppPolicy
 import com.steve.linecallrec.transcription.TranscriptionEstimate
 import com.steve.linecallrec.transcription.TranscriptionLanguageChoice
 import com.steve.linecallrec.transcription.cloud.CloudEndpoint
@@ -69,7 +71,7 @@ class AppPreferences(context: Context) {
             "transcription_language", "transcription_ask_language",
             "summary_confirm_requirements", "summary_language",
             // App (VoIP) calls policy
-            "voip_recording_enabled", "voip_auto_start", "voip_excluded_packages",
+            "voip_recording_enabled", "voip_auto_start", "voip_recorded_packages", "near_boost",
             // Updates
             "update_check_enabled",
         )
@@ -284,7 +286,8 @@ class AppPreferences(context: Context) {
         // the source is handoff-compatible, the daemon hands its live AudioRecord to the app, which reads
         // the ring + encodes — so a recording SURVIVES the daemon being killed mid-call.
         const val HANDOFF_PERSIST_ENABLED = false
-        const val VOIP_RECORDING_ENABLED = false
+        const val VOIP_RECORDING_ENABLED = true
+        const val NEAR_BOOST = true
         // True = start an app call's recording by itself, which is what VoIP recording has always
         // done. False = detect the call and offer a Record button instead. Only consulted when
         // VOIP_RECORDING_ENABLED is on.
@@ -378,7 +381,9 @@ class AppPreferences(context: Context) {
         WRITE_TRANSCRIPT_SIDECAR("write_transcript_sidecar"),
         HIDE_RECORDINGS("hide_recordings"),
         NOMEDIA_CREATED_BY_US("nomedia_created_by_us"),
-        VOIP_EXCLUDED_PACKAGES("voip_excluded_packages"),
+        VOIP_RECORDED_PACKAGES("voip_recorded_packages"),
+        NEAR_BOOST("near_boost"),
+        LAST_CALL_CHECK("last_call_check"),
         VOIP_APPLY_IGNORED_CONTACTS("voip_apply_ignored_contacts"),
         MIN_DURATION_SECONDS("min_duration_seconds"),
         STORAGE_CAP_BYTES("storage_cap_bytes"),
@@ -1297,15 +1302,16 @@ class AppPreferences(context: Context) {
     /** Sets whether device & Drive share one retention period. */
     fun setRetentionLinked(linked: Boolean) = setBoolean(Key.RETENTION_LINKED, linked)
 
-    /**
-     * Apps whose calls must NOT be recorded.
-     *
-     * Exclusions, not an allow-list, and the direction matters: an allow-list stored literally
-     * starts out empty, and an empty allow-list means "record nothing" — every existing user would
-     * silently stop recording app calls on upgrade. Empty here means "record everything", which is
-     * both the safe default and the behaviour before the setting existed.
-     */
-    fun getVoipExcludedPackages() = getStringSet(Key.VOIP_EXCLUDED_PACKAGES)
+    /** Apps whose calls ARE recorded; LINE alone until the user changes the list. See [VoipAppPolicy]. */
+    fun getVoipRecordedPackages() = getStringSet(Key.VOIP_RECORDED_PACKAGES, VoipAppPolicy.DEFAULT_RECORDED)
+
+    /** Whether app calls raise the user's own voice to the other party's level. */
+    fun isNearBoostEnabled() = getBoolean(Key.NEAR_BOOST, DefaultsValue.NEAR_BOOST)
+    fun setNearBoostEnabled(enabled: Boolean) = setBoolean(Key.NEAR_BOOST, enabled)
+
+    /** What the last app-call recording captured on each side; null before the first one. */
+    fun getLastCallCheck(): CallCheck? = CallCheck.decode(getString(Key.LAST_CALL_CHECK))
+    fun setLastCallCheck(check: CallCheck) = setString(Key.LAST_CALL_CHECK, check.encode())
 
     /** Whether the ignored-contacts lists also apply to app calls, by the caller's name or number (#51). */
     fun isVoipApplyIgnoredContactsEnabled() =
@@ -1313,8 +1319,8 @@ class AppPreferences(context: Context) {
 
     fun setVoipApplyIgnoredContactsEnabled(enabled: Boolean) = setBoolean(Key.VOIP_APPLY_IGNORED_CONTACTS, enabled)
 
-    /** Replaces the set of apps whose calls are not recorded. */
-    fun setVoipExcludedPackages(packages: Set<String>) = setStringSet(Key.VOIP_EXCLUDED_PACKAGES, packages)
+    /** Replaces the set of apps whose calls are recorded. */
+    fun setVoipRecordedPackages(packages: Set<String>) = setStringSet(Key.VOIP_RECORDED_PACKAGES, packages)
 
     /** Whether the recordings folder carries a `.nomedia` file, hiding it from media apps. */
     fun isHideRecordingsEnabled() = getBoolean(Key.HIDE_RECORDINGS, DefaultsValue.HIDE_RECORDINGS)

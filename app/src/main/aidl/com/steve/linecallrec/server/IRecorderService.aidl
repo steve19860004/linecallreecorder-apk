@@ -339,4 +339,10 @@ interface IRecorderService {
      * falls back to voipCallAppUid and rejects the uid itself.
      */
     int voipCallAppUidSkipping(in int[] skipUids);
+
+    /**
+     * Whether app calls raise the user's own voice to the other party's level (NearLeveler). Sent before every
+     * app-call start. Appended last: transaction codes are positional.
+     */
+    void setNearBoost(boolean enabled);
 }

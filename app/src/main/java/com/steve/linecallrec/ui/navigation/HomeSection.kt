@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.navigation
 
+import com.steve.linecallrec.data.Features
 /**
  * The sections that will live behind [AppScreen.Home] once it becomes a hub: a page of cards, and
  * the three lists reachable from it.
@@ -54,7 +55,7 @@ enum class HomeSection(val key: String) {
          */
         fun opening(resolvedScreen: AppScreen, storedKey: String?): HomeSection? {
             if (resolvedScreen != AppScreen.Home) return null
-            return entries.firstOrNull { it.key == storedKey } ?: Hub
+            return entries.firstOrNull { it.key == storedKey }?.takeIf { Features.TRANSCRIPTION || (it != Transcripts && it != Summaries) } ?: Hub
         }
 
         /**
@@ -89,7 +90,7 @@ enum class HomeSection(val key: String) {
                 NotificationDestination.Pairing,
                 NotificationDestination.Debug -> Hub
                 NotificationDestination.Transcript,
-                NotificationDestination.TranscriptFailed -> Transcripts
+                NotificationDestination.TranscriptFailed -> if (Features.TRANSCRIPTION) Transcripts else Hub
             }
         }
     }

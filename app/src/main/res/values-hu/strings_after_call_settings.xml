@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Kérdezzen: megtartás vagy törlés</string>
     <string name="settings_after_call_mode_keep_desc">Minden felvétel megmarad, mint eddig.</string>
     <string name="settings_after_call_mode_ask_desc">Minden rögzített hívás után egy értesítés megkérdezi, megtartod-e. Amíg nem válaszolsz, nem kerül a Drive-ra, és nem készül róla automatikus átirat.</string>
-    <string name="settings_after_call_needs_notifications">A kérdéshez a CallVault értesítéseire van szükség. Engedélyezd őket, és a kérdezés bekapcsol.</string>
+    <string name="settings_after_call_needs_notifications">A kérdéshez a LineCallRecorder értesítéseire van szükség. Engedélyezd őket, és a kérdezés bekapcsol.</string>
     <string name="settings_after_call_style_label">Hogyan kérdezzen</string>
     <string name="settings_after_call_style_notification">Értesítés</string>
     <string name="settings_after_call_style_popup">Felugró ablak a képernyőn</string>

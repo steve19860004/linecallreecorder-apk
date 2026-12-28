@@ -40,6 +40,6 @@
     <string name="share_clip_busy">Transcription is busy with another call. Share without text, or try again when it finishes.</string>
     <string name="share_clip_not_set_up">Transcription isn\'t set up yet. Download a model or add your service in Settings.</string>
     <string name="share_clip_transcribe_failed">Transcription didn\'t work this time. Share without text?</string>
-    <string name="share_clip_unsupported">A part can only be shared from CallVault\'s own recordings, not from this imported file.</string>
+    <string name="share_clip_unsupported">A part can only be shared from LineCallRecorder\'s own recordings, not from this imported file.</string>
     <string name="share_clip_chooser">Share part of the recording</string>
 </resources>

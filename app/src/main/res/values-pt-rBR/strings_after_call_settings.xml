@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Perguntar: manter ou excluir</string>
     <string name="settings_after_call_mode_keep_desc">Toda gravação é mantida, como sempre.</string>
     <string name="settings_after_call_mode_ask_desc">Depois de cada ligação gravada, uma notificação pergunta se você quer mantê-la. Até você responder, ela não é copiada para o Drive nem transcrita automaticamente.</string>
-    <string name="settings_after_call_needs_notifications">Para perguntar, o CallVault precisa de notificações. Permita-as e Perguntar será ativado.</string>
+    <string name="settings_after_call_needs_notifications">Para perguntar, o LineCallRecorder precisa de notificações. Permita-as e Perguntar será ativado.</string>
     <string name="settings_after_call_style_label">Como perguntar</string>
     <string name="settings_after_call_style_notification">Notificação</string>
     <string name="settings_after_call_style_popup">Janela sobre a tela</string>
