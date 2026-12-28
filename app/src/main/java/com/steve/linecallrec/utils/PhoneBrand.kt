@@ -9,13 +9,22 @@
 package com.steve.linecallrec.utils
 
 import android.os.Build
+import com.steve.linecallrec.BuildConfig
 
 /** The phone families whose setup differs, for the guide and the advice after a one-sided recording. */
 enum class PhoneBrand {
     XIAOMI, VIVO_CHINA, VIVO_OVERSEAS, OPPO, SAMSUNG, OTHER;
 
     companion object {
-        fun current(): PhoneBrand = of(Build.MANUFACTURER, DeviceInfo.isVivoWithoutInAppRecording())
+        fun current(): PhoneBrand =
+            pretended() ?: of(Build.MANUFACTURER, DeviceInfo.isVivoWithoutInAppRecording())
+
+        /** Debug builds only: `adb shell setprop debug.linerec.brand VIVO_CHINA` shows another brand's guide. */
+        private fun pretended(): PhoneBrand? {
+            if (!BuildConfig.DEBUG) return null
+            val name = DeviceInfo.systemProperty("debug.linerec.brand")
+            return entries.firstOrNull { it.name == name }
+        }
 
         /** @param isVivoOverseas the vivo firmware definitely has no "In-app call recording" option. */
         fun of(manufacturer: String, isVivoOverseas: Boolean): PhoneBrand = when (manufacturer.trim().lowercase()) {
