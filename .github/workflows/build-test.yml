@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -45,6 +45,12 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "out/LineCallRecorder-5.2.0-test${{ github.run_number }}.apk"
           "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs out/*.apk 2>/dev/null | grep SHA-256 | head -1 || true
           unzip -l out/*.apk | grep '\.so' ; ls -l out
+      - name: Draft release (visible to the repo owner only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete universal-test --yes 2>/dev/null || true
+          gh release create universal-test --draft --prerelease --target universal --title "通用版 5.2.0 測試版（第 ${{ github.run_number }} 次）" --notes "測試用草稿，尚未公開。" out/*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: LineCallRecorder-5.2.0-test${{ github.run_number }}

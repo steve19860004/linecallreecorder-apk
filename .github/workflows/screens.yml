@@ -25,6 +25,13 @@ jobs:
           target: google_apis
           profile: pixel_6
           script: bash ci/screens.sh
+      - name: Print screens into the log
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick > /dev/null 2>&1 || true
+          cd shots || exit 0
+          for f in *.png; do convert "$f" -resize 540x -quality 70 "${f%.png}.jpg"; done
+          for f in *.jpg crash.txt log.txt; do echo "@@FILE $f"; gzip -c "$f" | base64 -w 180; echo "@@END"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screens, path: shots }
