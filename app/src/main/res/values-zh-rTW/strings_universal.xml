@@ -69,6 +69,6 @@
         <item>預設只錄 LINE，其他 App 要自己打開</item>
         <item>依手機廠牌顯示設定步驟</item>
         <item>LINE 錄音測試：直接告訴你雙方有沒有錄到</item>
-        <item>移除語音轉文字和 AI 摘要，App 變小很多</item>
+        <item>移除語音轉文字和 AI 摘要</item>
     </string-array>
 </resources>

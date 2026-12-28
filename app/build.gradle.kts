@@ -150,7 +150,8 @@ android {
 
         // arm64 only. Every device this app can run on (minSdk 30, and the ADB-over-binder daemon it
         // depends on) is arm64, and shipping one ABI keeps the APK small.
-        ndk { abiFilters += "arm64-v8a" }
+        // -PemulatorAbi adds x86_64 for the screenshot job on CI only.
+        ndk { abiFilters += if (providers.gradleProperty("emulatorAbi").isPresent) listOf("arm64-v8a", "x86_64") else listOf("arm64-v8a") }
 
         // Instrumented tests. Added with on-device transcription: the JNI bridge to whisper.cpp
         // cannot be verified by a JVM unit test, and a wrong language parameter or a mismatched

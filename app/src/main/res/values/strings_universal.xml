@@ -54,6 +54,6 @@
         <item>Only LINE is recorded until you choose other apps</item>
         <item>Setup steps for your phone\'s brand</item>
         <item>LINE recording test: shows whether both sides were recorded</item>
-        <item>Speech-to-text and AI summaries removed; the app is much smaller</item>
+        <item>Speech-to-text and AI summaries removed</item>
     </string-array>
 </resources>

@@ -69,6 +69,6 @@
         <item>缺省只录 LINE，其他 App 要自己打开</item>
         <item>依手机厂牌显示设置步骤</item>
         <item>LINE 录音测试：直接告诉你双方有没有录到</item>
-        <item>移除语音转文本和 AI 摘要，App 变小很多</item>
+        <item>移除语音转文本和 AI 摘要</item>
     </string-array>
 </resources>
