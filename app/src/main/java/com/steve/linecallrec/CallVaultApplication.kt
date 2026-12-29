@@ -207,6 +207,9 @@ class CallVaultApplication : Application() {
                 DaemonKeepAliveService.start(applicationContext)
             } else {
                 ShizukuBackend.stop(remove = true)
+                // Started by the recorder after the phone closed the app (AppGuardian): no screen is opened then,
+                // and without this nobody would be listening for calls.
+                if (AppPreferences(applicationContext).isPrivilegedTransportSetUp()) DaemonKeepAliveService.start(applicationContext)
             }
         }.onFailure { AppLogger.d(TAG, "Nothing left over to clear: ${it.message}") }
 

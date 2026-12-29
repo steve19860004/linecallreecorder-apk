@@ -761,6 +761,7 @@ object VoipRecordingCoordinator {
             return
         }
         if (!wroteAnything) {
+            AppPreferences(context).setLastCallCheck(CallCheck.notStarted(System.currentTimeMillis()))
             AppLogger.w(TAG, "VoIP capture never started — nothing was recorded (the recorder's reason is logged above)")
         } else if (!farHeard) {
             logOneSidedDiagnostics()

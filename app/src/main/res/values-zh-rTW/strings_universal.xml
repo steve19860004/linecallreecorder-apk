@@ -63,6 +63,8 @@
         Copyright © 2026 The CallVault Authors\n\n
         本程式是自由軟體，依 GNU 通用公共授權條款第 3 版（或更新版本）及其第 7 條附加條款散布，你可以依該條款再散布或修改。本程式不提供任何擔保，包括適售性或特定用途適用性的默示擔保。完整條款請見隨附的 LICENSE 檔或 https://www.gnu.org/licenses/ 。英文原文為準。
     </string>
+    <string name="uni_verdict_not_started">有偵測到通話，但錄音沒有啟動</string>
+    <string name="uni_advice_not_started">這是程式和這支手機的系統不合，不是你設定錯。請用「傳送報告」把紀錄傳給開發者。</string>
     <string-array name="whatsnew_520_items">
         <item>新增繁體中文</item>
         <item>LINE 通話裡自己的聲音會自動拉大，和對方差不多</item>

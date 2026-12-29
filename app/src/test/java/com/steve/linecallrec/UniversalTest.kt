@@ -90,6 +90,7 @@ class UniversalTest {
         val silentFar = NearLeveler(true).also { x -> repeat(600) { x.measure(chunk(-35.0 - if (it % 50 < 25) 40 else 0), ByteArray(1920), 1920) } }
         assertEquals(CallCheck.Verdict.ONLY_ME, CallCheck.parse("farHeard=false seconds=12 " + silentFar.summary(), 5L)!!.verdict)
         assertEquals(null, CallCheck.parse("sync ok", 5L))
+        assertEquals(CallCheck.Verdict.NOT_STARTED, CallCheck.decode(CallCheck.notStarted(5L).encode())!!.verdict)
     }
 
     @Test fun onlyLineByDefault() {

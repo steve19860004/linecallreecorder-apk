@@ -22,6 +22,7 @@ object CallSimulation {
     @JvmStatic
     fun main(args: Array<String>) {
         Looper.prepareMainLooper()
+        BypassedAudioRecord.isForced = args.getOrNull(1) == "bypass"
         Thread {
             runCatching { simulate(File(args[0])) }.onFailure { println("SIM error=$it"); it.printStackTrace(System.out) }
             System.exit(0)

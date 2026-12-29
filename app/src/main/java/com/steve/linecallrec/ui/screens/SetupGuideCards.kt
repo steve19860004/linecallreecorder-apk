@@ -154,7 +154,7 @@ internal fun CallTestCard() {
                         context, last.atMillis,
                         DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_ALL,
                     ),
-                    last.seconds,
+                    last.seconds.coerceAtLeast(0),
                 )
             )
         }
@@ -202,11 +202,13 @@ private fun verdictText(v: CallCheck.Verdict): Int = when (v) {
     CallCheck.Verdict.ONLY_OTHER -> R.string.uni_verdict_only_other
     CallCheck.Verdict.NOTHING -> R.string.uni_verdict_nothing
     CallCheck.Verdict.TOO_SHORT -> R.string.uni_verdict_too_short
+    CallCheck.Verdict.NOT_STARTED -> R.string.uni_verdict_not_started
 }
 
 private fun adviceText(v: CallCheck.Verdict, brand: PhoneBrand): Int? = when (v) {
     CallCheck.Verdict.BOTH -> null
     CallCheck.Verdict.TOO_SHORT -> R.string.uni_test_how
+    CallCheck.Verdict.NOT_STARTED -> R.string.uni_advice_not_started
     CallCheck.Verdict.ONLY_OTHER -> R.string.uni_advice_only_other
     CallCheck.Verdict.ONLY_ME, CallCheck.Verdict.NOTHING -> when (brand) {
         PhoneBrand.VIVO_CHINA -> R.string.uni_advice_vivo_china

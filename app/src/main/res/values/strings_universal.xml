@@ -48,6 +48,8 @@
     <string name="uni_advice_vivo_china">Open the built-in Recorder, turn on \"In-app call recording\", then call again.</string>
     <string name="uni_advice_vivo_overseas">Overseas vivo / iQOO firmware blocks the other person\'s voice and has no switch to allow it.</string>
     <string name="whatsnew_520_title">Universal version</string>
+    <string name="uni_verdict_not_started">The call was noticed, but recording could not start</string>
+    <string name="uni_advice_not_started">Use \"Having trouble? Send a report\" to send the log. This is a fault in the app or a change in this phone\'s system, not something you set wrong.</string>
     <string-array name="whatsnew_520_items">
         <item>Traditional Chinese added</item>
         <item>Your own voice in LINE calls is raised to about the other person\'s level</item>

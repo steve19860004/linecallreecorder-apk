@@ -345,4 +345,10 @@ interface IRecorderService {
      * app-call start. Appended last: transaction codes are positional.
      */
     void setNearBoost(boolean enabled);
+
+    /**
+     * Asks the recorder to bring the app back if its process dies; null ends that (AppGuardian). [appToken] is
+     * any binder owned by the app process. Appended last: transaction codes are positional.
+     */
+    void guardApp(IBinder appToken);
 }

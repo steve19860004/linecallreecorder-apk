@@ -25,10 +25,11 @@ data class CallCheck(
     /** How far the user's side was raised, dB. */
     val gainDb: Double,
 ) {
-    enum class Verdict { BOTH, ONLY_ME, ONLY_OTHER, NOTHING, TOO_SHORT }
+    enum class Verdict { BOTH, ONLY_ME, ONLY_OTHER, NOTHING, TOO_SHORT, NOT_STARTED }
 
     val verdict: Verdict
         get() = when {
+            seconds < 0 -> Verdict.NOT_STARTED
             isMeHeard && isOtherHeard -> Verdict.BOTH
             seconds < MIN_SECONDS -> Verdict.TOO_SHORT
             isMeHeard -> Verdict.ONLY_ME
@@ -39,6 +40,9 @@ data class CallCheck(
     fun encode(): String = listOf(atMillis, seconds, isMeHeard, isOtherHeard, meDb ?: "", otherDb ?: "", gainDb).joinToString(";")
 
     companion object {
+        /** The call was noticed but the recording could not be started. */
+        fun notStarted(atMillis: Long) = CallCheck(atMillis, -1, false, false, null, null, 0.0)
+
         /** A shorter call cannot prove a side silent: people may simply not have spoken yet. */
         const val MIN_SECONDS = 8
 

@@ -35,10 +35,13 @@ internal object HostAudioRecord {
      */
     @SuppressLint("MissingPermission")
     fun open(what: String, source: Int, sampleRate: Int, channelMask: Int, encoding: Int, bufferBytes: Int): AudioRecord? {
-        val normal = runCatching { AudioRecord(source, sampleRate, channelMask, encoding, bufferBytes) }
+        val normal = runCatching {
+            if (BypassedAudioRecord.isForced) throw NullPointerException("forced")
+            AudioRecord(source, sampleRate, channelMask, encoding, bufferBytes)
+        }
         normal.getOrNull()?.let { return it }
         val error = normal.exceptionOrNull()!!
-        if (!VendorConstructorCrash.matches(error)) {
+        if (!BypassedAudioRecord.isForced && !VendorConstructorCrash.matches(error)) {
             AppLogger.w(TAG, "$what: AudioRecord(source=$source) threw: ${error.javaClass.simpleName}: ${error.message}")
             return null
         }

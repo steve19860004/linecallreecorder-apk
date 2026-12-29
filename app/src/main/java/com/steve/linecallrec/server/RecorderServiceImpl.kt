@@ -365,6 +365,15 @@ open class RecorderServiceImpl(private val apkPath: String) : IRecorderService.S
         encodeStereoNext.set(stereo)
     }
 
+    private val guardian by lazy {
+        val thread = HandlerThread("app-guardian").apply { start() }
+        AppGuardian(android.os.Handler(thread.looper)) { asBinder() }
+    }
+
+    override fun guardApp(appToken: android.os.IBinder?) {
+        guardian.watch(appToken)
+    }
+
     override fun setNearBoost(enabled: Boolean) {
         nearBoost = enabled
     }

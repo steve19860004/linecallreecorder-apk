@@ -587,6 +587,7 @@ class DaemonKeepAliveService : Service() {
                 runCatching { UsbDebuggingRestorer.captureLogsIfPending(applicationContext) }
                     .onFailure { AppLogger.w(TAG, "Could not capture the USB-debugging log window: ${it.message}") }
             }.apply { isDaemon = true; name = "cv-usb-off-log" }.start()
+            guardThisApp()
             watchdogHandler.post {
                 val alive = isDaemonAlive()
                 if (alive != (lastReady == true)) {
@@ -600,6 +601,7 @@ class DaemonKeepAliveService : Service() {
         // permanent foreground presence, so watching for VoIP calls costs no extra process and no
         // second notification, and VoIP gets exactly the same lifetime as carrier recording.
         voipDetector.sync()
+        guardThisApp()
 
         // Kick the watchdog now (first tick warms the daemon immediately if it's cold).
         lastReady = null
@@ -1065,7 +1067,19 @@ class DaemonKeepAliveService : Service() {
         }
 
         /** Stop the keep-alive anchor (e.g. if the user disables persistence). */
+        /** Lives as long as this process: its death is what tells the recorder the app was closed. */
+        private val aliveToken = android.os.Binder()
+
+        /** Has the recorder bring the app back if the phone closes it. Older recorders lack the call. */
+        private fun guardThisApp() {
+            val service = RecorderConnection.service ?: return
+            runCatching { service.guardApp(aliveToken) }
+                .onFailure { AppLogger.w(TAG, "The recorder cannot watch the app: ${it.message}") }
+        }
+
         fun stop(context: Context) {
+            // Before anything else: from here on the app being closed is what the user wants.
+            runCatching { RecorderConnection.service?.guardApp(null) }
             // Clear the relaunch hook FIRST, and synchronously.
             //
             // `stopService` only *asks*; the service keeps running until the framework delivers
