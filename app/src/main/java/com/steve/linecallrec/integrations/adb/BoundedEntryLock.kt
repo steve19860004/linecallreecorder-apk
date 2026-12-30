@@ -38,7 +38,11 @@ internal class BoundedEntryLock(private val entryWaitMs: Long) {
     /** Exposes the owner's name for the log line; `getOwner` is protected in [ReentrantLock]. */
     private class NamedOwnerLock : ReentrantLock() {
         fun ownerName(): String? = owner?.name
+        fun ownerStack(): String = owner?.stackTrace?.take(OWNER_STACK_FRAMES)?.joinToString("\n") { "    at $it" }.orEmpty()
     }
+
+    /** Where the current holder is, for the log; empty when nobody holds the lock. */
+    fun ownerStack(): String = lock.ownerStack()
 
     private val lock = NamedOwnerLock()
 
@@ -70,3 +74,5 @@ internal class BoundedEntryLock(private val entryWaitMs: Long) {
         }
     }
 }
+
+private const val OWNER_STACK_FRAMES = 25

@@ -2,6 +2,8 @@ package com.steve.linecallrec
 
 import com.steve.linecallrec.data.voip.CallCheck
 import com.steve.linecallrec.data.voip.VoipAppPolicy
+import com.steve.linecallrec.integrations.adb.BoundedEntryLock
+import com.steve.linecallrec.integrations.adb.BoundedWork
 import com.steve.linecallrec.server.NearLeveler
 import com.steve.linecallrec.utils.PhoneBrand
 import org.junit.Assert.assertEquals
@@ -9,6 +11,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Random
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.math.log10
 import kotlin.math.pow
 
@@ -107,5 +111,30 @@ class UniversalTest {
         assertEquals(PhoneBrand.VIVO_OVERSEAS, PhoneBrand.of("vivo", true))
         assertEquals(PhoneBrand.OPPO, PhoneBrand.of("OnePlus", false))
         assertEquals(PhoneBrand.OTHER, PhoneBrand.of("ASUS", false))
+    }
+
+    /** A shell read that never ends (Xiaomi 14 Pro after a reboot) must give the connect lock back. */
+    @Test fun deadShellReadReleasesTheConnectLock() {
+        val lock = BoundedEntryLock(5_000)
+        val never = CountDownLatch(1)
+        val closed = CountDownLatch(1)
+        val inside = CountDownLatch(1)
+        var read: String? = "not run"
+        val holder = Thread {
+            lock.withLockOrElse(onBusy = { }) {
+                inside.countDown()
+                read = BoundedWork.run("t", 300, onTimeout = { closed.countDown(); never.await() }) { never.await(); "x" }
+            }
+        }.apply { isDaemon = true; start() }
+        assertTrue(inside.await(2, TimeUnit.SECONDS))
+        assertTrue(lock.withLockOrElse(onBusy = { false }) { true })
+        holder.join(1_000)
+        assertEquals(null, read)
+        assertTrue(closed.await(1, TimeUnit.SECONDS))
+    }
+
+    @Test fun boundedWorkReturnsResultsAndErrors() {
+        assertEquals("ok", BoundedWork.run("t", 2_000) { "ok" })
+        assertTrue(runCatching { BoundedWork.run<String>("t", 2_000) { throw java.io.IOException("Stream closed") } }.exceptionOrNull() is java.io.IOException)
     }
 }
