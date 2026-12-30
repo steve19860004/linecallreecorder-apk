@@ -188,7 +188,7 @@ private fun nameOf(brand: PhoneBrand): Int = when (brand) {
 
 private fun stepsOf(brand: PhoneBrand): List<Int> = listOf(R.string.uni_step_dev_options, R.string.uni_step_debugging) +
     when (brand) {
-        PhoneBrand.XIAOMI -> listOf(R.string.uni_step_xiaomi_security, R.string.uni_step_pair, R.string.uni_step_xiaomi_autostart)
+        PhoneBrand.XIAOMI -> listOf(R.string.uni_step_pair, R.string.uni_step_xiaomi_autostart)
         PhoneBrand.VIVO_CHINA -> listOf(R.string.uni_step_vivo_recorder, R.string.uni_step_pair, R.string.uni_step_vivo_background)
         PhoneBrand.VIVO_OVERSEAS -> listOf(R.string.uni_step_vivo_overseas, R.string.uni_step_pair, R.string.uni_step_vivo_background)
         PhoneBrand.OPPO -> listOf(R.string.uni_step_oppo_monitor, R.string.uni_step_pair, R.string.uni_step_oppo_background)

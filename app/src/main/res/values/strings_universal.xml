@@ -19,7 +19,6 @@
     <string name="uni_step_dev_options">Settings › About phone: tap the version (build number) 7 times to unlock Developer options.</string>
     <string name="uni_step_debugging">Connect to Wi-Fi. In Developer options, turn on USB debugging and Wireless debugging.</string>
     <string name="uni_step_pair">Follow the pairing step on this app\'s setup page: choose \"Pair device with pairing code\" and type the 6 digits into this app\'s notification.</string>
-    <string name="uni_step_xiaomi_security">If Developer options has \"USB debugging (Security settings)\", turn it on too. Some phones ask for a SIM card or a Mi account first; if it will not turn on, continue and see whether it works.</string>
     <string name="uni_step_xiaomi_autostart">In this app\'s settings, turn on Auto-start and set the battery saver to No restrictions. Then lock this app in the recent-apps screen.</string>
     <string name="uni_step_vivo_recorder">Open the built-in Recorder and turn on \"In-app call recording\". Without it only your own voice is recorded.</string>
     <string name="uni_step_vivo_overseas">Overseas vivo / iQOO firmware has no \"In-app call recording\" switch, so the other person usually cannot be recorded.</string>

@@ -22,7 +22,6 @@
     <string name="uni_step_dev_options">到「設定 › 關於手機」，連點 7 次版本號，打開開發者選項。</string>
     <string name="uni_step_debugging">連上 Wi-Fi，在開發者選項打開「USB 偵錯」和「無線偵錯」。</string>
     <string name="uni_step_pair">照本 App 設定頁的配對步驟做：選「使用配對碼配對裝置」，把 6 位數字填進本 App 的通知。</string>
-    <string name="uni_step_xiaomi_security">開發者選項裡如果有「USB 偵錯（安全設定）」，也打開。有些機型會要求先插 SIM 卡或登入小米帳號；打不開就先往下做，看能不能用。</string>
     <string name="uni_step_xiaomi_autostart">在本 App 的設定裡打開「自動啟動」，省電策略選「無限制」，再到最近使用的 App 畫面把本 App 鎖住。</string>
     <string name="uni_step_vivo_recorder">打開內建錄音機，在它的設定裡打開「App 通話錄音」（應用內通話錄音）。沒開的話只會錄到自己。</string>
     <string name="uni_step_vivo_overseas">國際版 vivo／iQOO 沒有「App 通話錄音」開關，通常錄不到對方的聲音。</string>

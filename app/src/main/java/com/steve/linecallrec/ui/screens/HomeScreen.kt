@@ -1099,7 +1099,7 @@ fun HomeScreen(
                     val grantBlockedBy by produceState<ShellGrantGate.OemGate?>(null, uiState.status) {
                         value = if (uiState.status != HomeViewModel.HomeStatus.UPDATE_REGRANT_NEEDED) null else withContext(Dispatchers.IO) {
                             if (ShellGrantGate.shouldAdvise(AdbShell.shellGrantState(context), AdbShell.hasWriteSecureSettings(context))) {
-                                AdbShell.oemGate(context)
+                                AdbShell.oemGate(context).takeIf { it != ShellGrantGate.OemGate.XIAOMI }
                             } else {
                                 null
                             }

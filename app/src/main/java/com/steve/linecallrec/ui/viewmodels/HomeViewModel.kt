@@ -1077,11 +1077,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         ) HomeStatus.PAIRING_LOST else base
     }
 
+    private fun needsWirelessDebuggingSwitch(): Boolean = !RecorderConnection.isConnected &&
+        ReadinessNoticeText.current(appContext, ready = false) == ReadinessNotice.NEEDS_WD_SWITCH
+
     private fun baseStatus(): HomeStatus = when (SetupPrerequisites.missing(appContext)) {
         Prerequisite.RECORDING_FOLDER -> HomeStatus.NO_FOLDER
         Prerequisite.ADB_PAIRING -> HomeStatus.NOT_PAIRED
         Prerequisite.DEVELOPER_OPTIONS -> HomeStatus.DEV_OPTIONS_OFF
-        Prerequisite.SECURE_SETTINGS_GRANT -> HomeStatus.UPDATE_REGRANT_NEEDED
+        // After a restart the grant is "missing" too, but what the user has to do is turn the switch on.
+        Prerequisite.SECURE_SETTINGS_GRANT ->
+            if (needsWirelessDebuggingSwitch()) HomeStatus.WIRELESS_DEBUGGING_OFF else HomeStatus.UPDATE_REGRANT_NEEDED
         // Shizuku has to be started again after every reboot, so this is the one a Shizuku user
         // will actually see — and it is fixable by them, in one tap, once they know.
         Prerequisite.SHIZUKU -> HomeStatus.SHIZUKU_NOT_READY
@@ -1089,8 +1094,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         // be brought up. Gated on the recovery streak rather than on the daemon simply being down —
         // an idle daemon is the normal, healthy state and must never turn the card red.
         null -> when {
-            !RecorderConnection.isConnected &&
-                ReadinessNoticeText.current(appContext, ready = false) == ReadinessNotice.NEEDS_WD_SWITCH -> HomeStatus.WIRELESS_DEBUGGING_OFF
+            needsWirelessDebuggingSwitch() -> HomeStatus.WIRELESS_DEBUGGING_OFF
             DaemonKeepAliveService.isRecoveryStuck -> HomeStatus.RECOVERY_STUCK
             else -> HomeStatus.READY
         }
