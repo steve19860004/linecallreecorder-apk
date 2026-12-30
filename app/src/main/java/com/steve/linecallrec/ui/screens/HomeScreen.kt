@@ -1116,6 +1116,7 @@ fun HomeScreen(
                             }
                             // The same pairing flow as setup: its notification takes the code, and Wireless
                             // debugging's page is where "Pair device with pairing code" lives (issue #43).
+                            HomeViewModel.HomeStatus.WIRELESS_DEBUGGING_OFF -> { { context.openWirelessDebugging() } }
                             HomeViewModel.HomeStatus.PAIRING_LOST -> {
                                 {
                                     AdbPairingService.start(context)
@@ -2641,6 +2642,7 @@ private fun HeroStatusCard(
         HomeViewModel.HomeStatus.PAIRING_LOST -> CvTone.Error
         // Error, not Warning: the recorder is down and the next call will be missed.
         HomeViewModel.HomeStatus.RECOVERY_STUCK -> CvTone.Error
+        HomeViewModel.HomeStatus.WIRELESS_DEBUGGING_OFF -> CvTone.Error
         // Error for the same reason: with Shizuku stopped nothing can record, and it stops on every
         // reboot — this is the state a Shizuku user will meet most often and must not read as cosmetic.
         HomeViewModel.HomeStatus.SHIZUKU_NOT_READY -> CvTone.Error
@@ -2657,6 +2659,7 @@ private fun HeroStatusCard(
         HomeViewModel.HomeStatus.UPDATE_REGRANT_NEEDED -> stringResource(R.string.home_hero_pill_update_regrant)
         HomeViewModel.HomeStatus.PAIRING_LOST -> stringResource(R.string.home_hero_pill_recovery_stuck)
         HomeViewModel.HomeStatus.RECOVERY_STUCK -> stringResource(R.string.home_hero_pill_recovery_stuck)
+        HomeViewModel.HomeStatus.WIRELESS_DEBUGGING_OFF -> stringResource(R.string.home_hero_pill_recovery_stuck)
         HomeViewModel.HomeStatus.SHIZUKU_NOT_READY -> stringResource(R.string.home_hero_pill_shizuku)
         HomeViewModel.HomeStatus.STOPPED -> stringResource(R.string.home_hero_pill_stopped)
         HomeViewModel.HomeStatus.STARTING -> stringResource(R.string.home_hero_pill_starting)

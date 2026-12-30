@@ -4,7 +4,10 @@ import com.steve.linecallrec.data.voip.CallCheck
 import com.steve.linecallrec.data.voip.VoipAppPolicy
 import com.steve.linecallrec.integrations.adb.BoundedEntryLock
 import com.steve.linecallrec.integrations.adb.BoundedWork
+import com.steve.linecallrec.integrations.adb.UsbDebuggingState
+import com.steve.linecallrec.integrations.adb.WifiState
 import com.steve.linecallrec.server.NearLeveler
+import com.steve.linecallrec.services.recording.ReadinessNotice
 import com.steve.linecallrec.utils.PhoneBrand
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -136,5 +139,17 @@ class UniversalTest {
     @Test fun boundedWorkReturnsResultsAndErrors() {
         assertEquals("ok", BoundedWork.run("t", 2_000) { "ok" })
         assertTrue(runCatching { BoundedWork.run<String>("t", 2_000) { throw java.io.IOException("Stream closed") } }.exceptionOrNull() is java.io.IOException)
+    }
+
+    /** Xiaomi after a restart: on Wi-Fi, no grant, Wireless debugging switched off by the phone. */
+    @Test fun restartWithoutGrantAsksForTheSwitch() {
+        fun notice(on: Boolean = false, grant: Boolean = false, armed: Boolean = false, wifi: WifiState = WifiState.CONNECTED, ready: Boolean = false) =
+            ReadinessNotice.of(ready, true, UsbDebuggingState.ON, on, wifi, armed, grant, false, false, true)
+        assertEquals(ReadinessNotice.NEEDS_WD_SWITCH, notice())
+        assertEquals(ReadinessNotice.READY, notice(ready = true))
+        assertEquals(ReadinessNotice.STUCK, notice(on = true))
+        assertEquals(ReadinessNotice.STUCK, notice(grant = true))
+        assertEquals(ReadinessNotice.STUCK, notice(armed = true))
+        assertEquals(ReadinessNotice.NEEDS_WIFI_TO_RESTART, notice(wifi = WifiState.NOT_CONNECTED))
     }
 }

@@ -31,7 +31,9 @@
     <string name="uni_step_oppo_background">在本 App 的设置里允许自动启动和背景活动。</string>
     <string name="uni_step_samsung_background">在本 App 的设置 › 电池，选「不受限制」。</string>
     <string name="uni_step_other_background">在本 App 的设置里允许自动启动、省电选不限制（手机有这些选项的话）。</string>
-    <string name="uni_step_reboot">手机每次重开机后，要连上 Wi-Fi 一次，才能继续录。</string>
+    <string name="uni_step_reboot">手机每次重开机后，要连上 Wi-Fi 一次才能继续录。App 如果提醒「无线调试」被关掉，打开它就好，不用重新配对。</string>
+    <string name="uni_wd_off_title">请打开「无线调试」</string>
+    <string name="uni_wd_off_text">手机把「无线调试」关掉了（重开机后常会这样），现在不会录音。点这里打开它，几秒后就会自动恢复，不用重新配对。</string>
     <string name="uni_test_title">LINE 录音测试</string>
     <string name="uni_test_how">用 LINE 打一通约 20 秒的电话，两边都讲几句话。挂断后回到这里，就会显示双方有没有录到。</string>
     <string name="uni_test_open_line">打开 LINE</string>

@@ -826,6 +826,15 @@ class DaemonKeepAliveService : Service() {
         // user their phone was broken while it was recording. Cleared here because this is the one place
         // that knows the recorder is up, whoever brought it up.
         if (ready) runCatching { SilentFailureNotifier.clearRecorderUnavailable(applicationContext) }
+        // This service's own notice is silent and hidden on the lock screen; a phone that needs its switch turned on
+        // by hand after a restart has to say so where it is seen. Once per outage, not on every tick.
+        runCatching {
+            if (ready) {
+                SilentFailureNotifier.clearWirelessDebuggingOff(applicationContext)
+            } else if (ReadinessNoticeText.current(this, ready = false) == ReadinessNotice.NEEDS_WD_SWITCH) {
+                SilentFailureNotifier.warnWirelessDebuggingOff(applicationContext)
+            }
+        }
         // A recorded call owns the notification — posting now would replace Pause, Mark and Stop, the only
         // controls during a call, with "Ready to record calls". The release puts this back afterwards.
         if (SharedStatusNotice.isHeldByRecording) return
@@ -879,6 +888,9 @@ class DaemonKeepAliveService : Service() {
                 getString(R.string.notif_action_turn_usb_on),
                 UsbDebuggingActionReceiver.pendingIntent(this),
             )
+        }
+        if (notice == ReadinessNotice.NEEDS_WD_SWITCH) {
+            builder.setContentIntent(SilentFailureNotifier.wirelessDebuggingSettings(this))
         }
         if (notice == ReadinessNotice.WD_OFF_BY_USER) {
             builder.addAction(

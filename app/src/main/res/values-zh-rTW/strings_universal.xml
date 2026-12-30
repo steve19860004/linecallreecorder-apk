@@ -31,7 +31,9 @@
     <string name="uni_step_oppo_background">在本 App 的設定裡允許自動啟動和背景活動。</string>
     <string name="uni_step_samsung_background">在本 App 的設定 › 電池，選「不受限制」。</string>
     <string name="uni_step_other_background">在本 App 的設定裡允許自動啟動、省電選不限制（手機有這些選項的話）。</string>
-    <string name="uni_step_reboot">手機每次重開機後，要連上 Wi-Fi 一次，才能繼續錄。</string>
+    <string name="uni_step_reboot">手機每次重開機後，要連上 Wi-Fi 一次才能繼續錄。App 如果提醒「無線偵錯」被關掉，打開它就好，不用重新配對。</string>
+    <string name="uni_wd_off_title">請打開「無線偵錯」</string>
+    <string name="uni_wd_off_text">手機把「無線偵錯」關掉了（重開機後常會這樣），現在不會錄音。點這裡打開它，幾秒後就會自動恢復，不用重新配對。</string>
     <string name="uni_test_title">LINE 錄音測試</string>
     <string name="uni_test_how">用 LINE 打一通約 20 秒的電話，兩邊都講幾句話。掛斷後回到這裡，就會顯示雙方有沒有錄到。</string>
     <string name="uni_test_open_line">打開 LINE</string>

@@ -36,6 +36,8 @@ import com.steve.linecallrec.data.health.SetupHealthDeriver
 import com.steve.linecallrec.data.health.SetupHealthStore
 import com.steve.linecallrec.data.RecordingState
 import com.steve.linecallrec.services.recording.DaemonKeepAliveService
+import com.steve.linecallrec.services.recording.ReadinessNotice
+import com.steve.linecallrec.services.recording.ReadinessNoticeText
 import com.steve.linecallrec.services.recording.RecordingSwitch
 import com.steve.linecallrec.services.recording.RecordingPolicy
 import com.steve.linecallrec.data.health.Prerequisite
@@ -122,6 +124,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         UPDATE_REGRANT_NEEDED(R.string.home_status_update_regrant_title, R.string.home_status_update_regrant_suggestion),
         SHIZUKU_NOT_READY(R.string.home_status_shizuku_title, R.string.home_status_shizuku_suggestion),
         RECOVERY_STUCK(R.string.home_status_recovery_stuck_title, R.string.home_status_recovery_stuck_suggestion),
+        /** The phone turned Wireless debugging off (every restart on some phones) and only the user can turn it on. */
+        WIRELESS_DEBUGGING_OFF(R.string.uni_wd_off_title, R.string.uni_wd_off_text),
         /** The user turned recording off (master switch). Daemon is torn down until they turn it back on. */
         STOPPED(R.string.home_status_stopped_title, R.string.home_status_stopped_suggestion),
         /**
@@ -1084,7 +1088,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         // Everything is configured, so the only remaining question is whether the recorder can actually
         // be brought up. Gated on the recovery streak rather than on the daemon simply being down —
         // an idle daemon is the normal, healthy state and must never turn the card red.
-        null -> if (DaemonKeepAliveService.isRecoveryStuck) HomeStatus.RECOVERY_STUCK else HomeStatus.READY
+        null -> when {
+            !RecorderConnection.isConnected &&
+                ReadinessNoticeText.current(appContext, ready = false) == ReadinessNotice.NEEDS_WD_SWITCH -> HomeStatus.WIRELESS_DEBUGGING_OFF
+            DaemonKeepAliveService.isRecoveryStuck -> HomeStatus.RECOVERY_STUCK
+            else -> HomeStatus.READY
+        }
     }
 
     /**

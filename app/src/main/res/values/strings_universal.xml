@@ -28,7 +28,9 @@
     <string name="uni_step_oppo_background">In this app\'s settings, allow auto-launch and background activity.</string>
     <string name="uni_step_samsung_background">In this app\'s settings › Battery, choose Unrestricted.</string>
     <string name="uni_step_other_background">In this app\'s settings, allow auto-start and unrestricted battery use, if the phone has them.</string>
-    <string name="uni_step_reboot">After every restart, let the phone join Wi-Fi once so recording can start again.</string>
+    <string name="uni_step_reboot">After every restart, let the phone join Wi-Fi once. If the app says Wireless debugging is off, turn it on; no need to pair again.</string>
+    <string name="uni_wd_off_title">Turn Wireless debugging on</string>
+    <string name="uni_wd_off_text">Your phone turned Wireless debugging off, usually after a restart, so calls are not being recorded. Tap here, turn it on, and recording resumes by itself in a few seconds. No need to pair again.</string>
     <string name="uni_test_title">LINE recording test</string>
     <string name="uni_test_how">Call someone on LINE for about 20 seconds and have both of you say a few words. After hanging up, come back here to see whether both sides were recorded.</string>
     <string name="uni_test_open_line">Open LINE</string>
