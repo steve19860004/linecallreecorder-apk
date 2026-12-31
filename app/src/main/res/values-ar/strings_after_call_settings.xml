@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">اسألني: احتفاظ أم حذف</string>
     <string name="settings_after_call_mode_keep_desc">يُحتفظ بكل تسجيل، كما هو الحال دائمًا.</string>
     <string name="settings_after_call_mode_ask_desc">بعد كل مكالمة مسجَّلة، يسألك إشعار هل تحتفظ بها. وإلى أن تجيب، لا تُنسخ إلى Drive ولا تُفرَّغ تلقائيًا.</string>
-    <string name="settings_after_call_needs_notifications">يحتاج السؤال إلى إشعارات CallVault. اسمح بها وسيُفعَّل خيار السؤال.</string>
+    <string name="settings_after_call_needs_notifications">يحتاج السؤال إلى إشعارات LineCallRecorder. اسمح بها وسيُفعَّل خيار السؤال.</string>
     <string name="settings_after_call_style_label">طريقة السؤال</string>
     <string name="settings_after_call_style_notification">إشعار</string>
     <string name="settings_after_call_style_popup">نافذة منبثقة فوق الشاشة</string>

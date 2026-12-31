@@ -7,7 +7,7 @@
 
     <string name="permissions_ui_eyebrow">সেটআপ</string>
     <string name="permissions_ui_hero_title">চলুন সেটআপ করি</string>
-    <string name="permissions_ui_hero_subtitle">কয়েকটি অনুমতি দিন, যাতে CallVault আপনার কল রেকর্ড ও চিহ্নিত করতে পারে। নিচের প্রতিটি অনুমোদন করুন।</string>
+    <string name="permissions_ui_hero_subtitle">কয়েকটি অনুমতি দিন, যাতে LineCallRecorder আপনার কল রেকর্ড ও চিহ্নিত করতে পারে। নিচের প্রতিটি অনুমোদন করুন।</string>
     <string name="permissions_ui_hero_line">কল রেকর্ড করতে কয়েকটি অনুমতি।</string>
     <string name="permissions_ui_section_label">অনুমতি</string>
     <string name="permission_adb_hint">পেয়ার করুন-এ ট্যাপ করুন, তারপর নোটিফিকেশন থেকে পেয়ারিং কোড দিন।</string>

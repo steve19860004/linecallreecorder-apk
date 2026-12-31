@@ -327,6 +327,8 @@ fun PermissionsContent(
                         CvSectionHeader(text = stringResource(R.string.permissions_ui_section_label))
                     }
 
+                    item { BrandGuideCard(startOpen = true) }
+
                     // Notifications FIRST: ADB pairing is driven entirely through a notification, so
                     // notifications must be granted before ADB pairing — the card order mirrors that.
                     item {

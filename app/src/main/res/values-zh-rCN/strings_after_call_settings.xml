@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">询问我：保留还是删除</string>
     <string name="settings_after_call_mode_keep_desc">每段录音都会保留，与以往相同。</string>
     <string name="settings_after_call_mode_ask_desc">每次录制的通话结束后，会有通知询问是否保留。在你回答之前，录音不会复制到 Drive，也不会自动转写。</string>
-    <string name="settings_after_call_needs_notifications">询问需要 CallVault 的通知权限。允许后即开启询问。</string>
+    <string name="settings_after_call_needs_notifications">询问需要 本应用 的通知权限。允许后即开启询问。</string>
     <string name="settings_after_call_style_label">询问方式</string>
     <string name="settings_after_call_style_notification">通知</string>
     <string name="settings_after_call_style_popup">屏幕上方弹窗</string>

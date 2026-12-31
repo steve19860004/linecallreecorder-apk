@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Pytaj mnie: zachować czy usunąć</string>
     <string name="settings_after_call_mode_keep_desc">Każde nagranie jest zachowywane, jak zawsze.</string>
     <string name="settings_after_call_mode_ask_desc">Po każdej nagranej rozmowie powiadomienie pyta, czy je zachować. Dopóki nie odpowiesz, nie jest kopiowane na Dysk ani transkrybowane automatycznie.</string>
-    <string name="settings_after_call_needs_notifications">Pytanie wymaga powiadomień CallVault. Zezwól na nie, a pytanie się włączy.</string>
+    <string name="settings_after_call_needs_notifications">Pytanie wymaga powiadomień LineCallRecorder. Zezwól na nie, a pytanie się włączy.</string>
     <string name="settings_after_call_style_label">Jak pytać</string>
     <string name="settings_after_call_style_notification">Powiadomienie</string>
     <string name="settings_after_call_style_popup">Okienko na ekranie</string>

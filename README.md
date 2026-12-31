@@ -2,6 +2,14 @@
 
 本 repo 目前有三個版本：OriginOS 專用版、舊版 v1.0、以及新的 v5.0.0（fork 自 CallVault）。
 
+## v5.2.0 通用版（測試中，`universal` 分支）
+
+- 適用 Android 14 以上的多數手機；Android 13 以下、國際版 vivo／iQOO 多半錄不到對方。
+- 繁體中文介面，依手機廠牌顯示設定步驟，預設只錄 LINE。
+- 自動拉大自己的聲音（`NearLeveler`）。
+- LINE 錄音測試：通話後直接顯示雙方有沒有錄到。
+- 移除語音轉文字和 AI 摘要（不再內含 whisper.cpp、llama.cpp）。
+
 ## v5.0.0（實驗性，fork 自 CallVault，GPLv3）
 
 以開源的 **[CallVault](https://github.com/madkongo/CallVault)** 為基底的 fork（授權沿用 **GPLv3**），

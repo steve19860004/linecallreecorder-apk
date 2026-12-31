@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Hỏi tôi: giữ hay xoá</string>
     <string name="settings_after_call_mode_keep_desc">Mọi bản ghi đều được giữ, như trước nay.</string>
     <string name="settings_after_call_mode_ask_desc">Sau mỗi cuộc gọi được ghi âm, một thông báo hỏi bạn có giữ không. Cho đến khi bạn trả lời, bản ghi không được sao chép lên Drive và không tự chép lời.</string>
-    <string name="settings_after_call_needs_notifications">Để hỏi, CallVault cần quyền thông báo. Hãy cho phép và tuỳ chọn Hỏi sẽ bật.</string>
+    <string name="settings_after_call_needs_notifications">Để hỏi, LineCallRecorder cần quyền thông báo. Hãy cho phép và tuỳ chọn Hỏi sẽ bật.</string>
     <string name="settings_after_call_style_label">Cách hỏi</string>
     <string name="settings_after_call_style_notification">Thông báo</string>
     <string name="settings_after_call_style_popup">Cửa sổ nổi trên màn hình</string>

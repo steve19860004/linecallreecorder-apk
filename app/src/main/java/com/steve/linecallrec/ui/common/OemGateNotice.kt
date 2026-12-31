@@ -62,7 +62,9 @@ fun OemGateNotice(modifier: Modifier = Modifier) {
         value = withContext(Dispatchers.IO) {
             runCatching {
                 if (ShellGrantGate.shouldAdvise(AdbShell.shellGrantState(context), AdbShell.hasWriteSecureSettings(context))) {
-                    AdbShell.oemGate(context)
+                    // Not on Xiaomi: its switch also lets any connected debugger grant permissions and inject taps.
+                    // Recording works without it; the app reminds the user after a restart instead.
+                    AdbShell.oemGate(context).takeIf { it != ShellGrantGate.OemGate.XIAOMI }
                 } else {
                     null
                 }

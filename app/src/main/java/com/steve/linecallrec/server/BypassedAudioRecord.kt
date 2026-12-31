@@ -50,6 +50,10 @@ internal object BypassedAudioRecord {
     /** The tag the public constructor strips and turns into `mIsSubmixFullVolume`. Hidden constant, same value on 11–16. */
     private const val SUBMIX_FIXED_VOLUME = "fixedVolume"
 
+    /** CI only: makes [HostAudioRecord] and [VoipAudioPolicy] take this path on a phone that does not need it. */
+    @Volatile
+    internal var isForced = false
+
     /**
      * @param capturePreset the `MediaRecorder.AudioSource` preset the attributes carry.
      * @param tags          attribute tags, e.g. the mix address; [SUBMIX_FIXED_VOLUME] is handled like AOSP does.
@@ -84,15 +88,23 @@ internal object BypassedAudioRecord {
 
         cls.getDeclaredMethod("audioParamCheck", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.invoke(record, capturePreset, sampleRate, encoding)
-        field("mChannelCount").setInt(record, channelCount)
-        field("mChannelMask").setInt(record, channelMask)
+        // Android 17 replaced mChannelCount/mChannelMask with one AudioFormat.ChannelMasks object. Read off an
+        // iQOO 15 (V2505A, OriginOS, Android 17), where every LINE call failed here with
+        // "No field mChannelCount" (2026-12-29). Asked of the class, not of the SDK number.
+        val masks = channelMasksOrNull(channelMask)
+        if (masks != null) {
+            field("mChannelMasks").set(record, masks)
+        } else {
+            field("mChannelCount").setInt(record, channelCount)
+            field("mChannelMask").setInt(record, channelMask)
+        }
         cls.getDeclaredMethod("audioBuffSizeCheck", Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.invoke(record, bufferSizeInBytes)
 
         val rates = intArrayOf(sampleRate)
         val session = intArrayOf(android.media.AudioManager.AUDIO_SESSION_ID_GENERATE)
         val nativeBuffer = field("mNativeBufferSizeInBytes").getInt(record)
-        val result = nativeSetup(record, attributes, rates, channelMask, record.audioFormat, nativeBuffer, session)
+        val result = nativeSetup(record, attributes, rates, channelMask, masks, record.audioFormat, nativeBuffer, session)
         check(result == AudioRecord.SUCCESS) { "native_setup returned $result" }
 
         field("mSampleRate").setInt(record, rates[0])
@@ -104,8 +116,16 @@ internal object BypassedAudioRecord {
     private fun field(name: String) =
         AudioRecord::class.java.getDeclaredField(name).apply { isAccessible = true }
 
+    /** Android 17's position mask holder, or null where AudioRecord still keeps plain ints. */
+    private fun channelMasksOrNull(channelMask: Int): Any? {
+        if (runCatching { AudioRecord::class.java.getDeclaredField("mChannelMasks") }.isFailure) return null
+        return Class.forName("android.media.AudioFormat\$ChannelMasks")
+            .getDeclaredConstructor(Int::class.javaPrimitiveType).apply { isAccessible = true }
+            .newInstance(channelMask)
+    }
+
     private fun nativeSetup(
-        record: AudioRecord, attributes: AudioAttributes, rates: IntArray, channelMask: Int,
+        record: AudioRecord, attributes: AudioAttributes, rates: IntArray, channelMask: Int, masks: Any?,
         format: Int, bufferBytes: Int, session: IntArray,
     ): Int {
         val cls = AudioRecord::class.java
@@ -132,7 +152,12 @@ internal object BypassedAudioRecord {
             .invoke(source) as AutoCloseable
         return state.use {
             val parcel = it.javaClass.getDeclaredMethod("getParcel").apply { isAccessible = true }.invoke(it) as Parcel
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            if (masks != null) {
+                // Android 17: one ChannelMasks object in place of (mask, indexMask).
+                cls.getDeclaredMethod("native_setup", Any::class.java, Any::class.java, IntArray::class.java, Any::class.java, i, i,
+                    IntArray::class.java, Parcel::class.java, l, i, i).apply { isAccessible = true }
+                    .invoke(record, WeakReference(record), attributes, rates, masks, format, bufferBytes, session, parcel, 0L, 0, 0) as Int
+            } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 // Android 12–13: (…, session[], Parcel attributionSource, nativePtr, maxSharedAudioHistoryMs)
                 cls.getDeclaredMethod("native_setup", Any::class.java, Any::class.java, IntArray::class.java, i, i, i, i,
                     IntArray::class.java, Parcel::class.java, l, i).apply { isAccessible = true }

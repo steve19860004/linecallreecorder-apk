@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Preguntarme: conservar o eliminar</string>
     <string name="settings_after_call_mode_keep_desc">Se conservan todas las grabaciones, como siempre.</string>
     <string name="settings_after_call_mode_ask_desc">Tras cada llamada grabada, una notificación te pregunta si quieres conservarla. Hasta que respondas, no se copia a Drive ni se transcribe automáticamente.</string>
-    <string name="settings_after_call_needs_notifications">Para preguntar, CallVault necesita notificaciones. Permítelas y se activará Preguntar.</string>
+    <string name="settings_after_call_needs_notifications">Para preguntar, LineCallRecorder necesita notificaciones. Permítelas y se activará Preguntar.</string>
     <string name="settings_after_call_style_label">Cómo preguntar</string>
     <string name="settings_after_call_style_notification">Notificación</string>
     <string name="settings_after_call_style_popup">Ventana emergente sobre la pantalla</string>

@@ -40,6 +40,6 @@
     <string name="share_clip_busy">转写正忙于另一通电话。可以不带文字分享，或等它完成后重试。</string>
     <string name="share_clip_not_set_up">尚未设置转写。请下载模型，或在设置中添加你的服务。</string>
     <string name="share_clip_transcribe_failed">这次转写没有成功。不带文字分享吗？</string>
-    <string name="share_clip_unsupported">只能从 CallVault 自己的录音中分享片段，不能从这个导入的文件中分享。</string>
+    <string name="share_clip_unsupported">只能从 本应用 自己的录音中分享片段，不能从这个导入的文件中分享。</string>
     <string name="share_clip_chooser">分享录音的片段</string>
 </resources>

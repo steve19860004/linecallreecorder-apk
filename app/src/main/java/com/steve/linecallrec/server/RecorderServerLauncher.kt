@@ -351,15 +351,8 @@ object RecorderServerLauncher {
      */
     private fun killStaleDaemons(context: Context) {
         runCatching {
-            AdbShell.openShell(context, KILL_STALE_CMD).use { shell ->
-                val deadline = System.currentTimeMillis() + KILL_DRAIN_MS
-                shell.openInputStream().use { input ->
-                    val buf = ByteArray(128)
-                    while (System.currentTimeMillis() < deadline) {
-                        if (input.read(buf) < 0) break
-                    }
-                }
-            }
+            // Bounded by a thread, not by a clock check between reads: a read on a dead connection never returns.
+            AdbShell.readShellBounded(context, KILL_STALE_CMD, KILL_DRAIN_MS)
         }.onFailure { AppLogger.d(TAG, "killStaleDaemons ended: ${it.message}") }
     }
 

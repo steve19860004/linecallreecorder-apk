@@ -1,0 +1,61 @@
+name: Emulator screens
+on:
+  push:
+    branches: [ universal ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+      - run: ./gradlew :app:assembleDebug -PemulatorAbi=1 --no-daemon
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: bash ci/screens.sh
+      - name: Print screens into the log
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick > /dev/null 2>&1 || true
+          cd shots || exit 0
+          for f in *.png; do convert "$f" -resize 540x -quality 70 "${f%.png}.jpg"; done
+          for f in *.jpg crash.txt log.txt; do echo "@@FILE $f"; gzip -c "$f" | base64 -w 180; echo "@@END"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screens, path: shots }
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix: { api: ["33", "34", "35", "36", "37.0"] }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -E "system-images;android-37" | sed 's/^/@@IMG /' || true
+      - run: ./gradlew :app:assembleDebug -PemulatorAbi=1 --no-daemon
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: ${{ matrix.api == '37.0' && 'google_apis_ps16k' || 'google_apis' }}
+          script: bash ci/capture.sh

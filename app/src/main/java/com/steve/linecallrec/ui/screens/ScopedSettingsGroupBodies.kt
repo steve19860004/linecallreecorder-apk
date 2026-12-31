@@ -147,6 +147,8 @@ private fun CallsToSkipBody(
 
 @Composable
 private fun SoundAndNamesBody(preferences: AppPreferences, updateTrigger: Int, actions: SettingsActions) {
+    SearchFiltered("NearBoostRow") { NearBoostRow(preferences) }
+    SettingsDivider()
     SearchFiltered("AudioSection") { AudioSection(preferences, updateTrigger, actions, expanded = true, onToggle = {}) }
     SettingsDivider()
     SearchFiltered("FileNameTemplateRow") { FileNameTemplateRow(preferences, updateTrigger, actions) }

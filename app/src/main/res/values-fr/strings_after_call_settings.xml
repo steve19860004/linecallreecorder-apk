@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Me demander : garder ou supprimer</string>
     <string name="settings_after_call_mode_keep_desc">Chaque enregistrement est gardé, comme toujours.</string>
     <string name="settings_after_call_mode_ask_desc">Après chaque appel enregistré, une notification vous demande s’il faut le garder. Tant que vous n’avez pas répondu, il n’est ni copié sur Drive ni transcrit automatiquement.</string>
-    <string name="settings_after_call_needs_notifications">Pour demander, CallVault a besoin des notifications. Autorisez-les et Demander s’active.</string>
+    <string name="settings_after_call_needs_notifications">Pour demander, LineCallRecorder a besoin des notifications. Autorisez-les et Demander s’active.</string>
     <string name="settings_after_call_style_label">Comment demander</string>
     <string name="settings_after_call_style_notification">Notification</string>
     <string name="settings_after_call_style_popup">Fenêtre par-dessus l’écran</string>

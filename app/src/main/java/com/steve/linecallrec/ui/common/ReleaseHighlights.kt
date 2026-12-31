@@ -43,9 +43,14 @@ data class ReleaseHighlight(
 object ReleaseHighlights {
 
     /** How many releases the note shows. Older entries stay listed here but are not displayed. */
-    const val MAX_SHOWN = 3
+    const val MAX_SHOWN = 1
 
     private val ALL = listOf(
+        ReleaseHighlight(
+            version = "5.2.0",
+            title = R.string.whatsnew_520_title,
+            items = R.array.whatsnew_520_items,
+        ),
         ReleaseHighlight(
             version = "2.5.1",
             title = R.string.whatsnew_251_title,

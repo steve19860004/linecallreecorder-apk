@@ -80,6 +80,15 @@ object AdbShell {
      */
     private const val CONNECT_BUDGET_MS = 8_000L
 
+    /** Longest the self-grant may take; `pm grant` normally answers well within a second. */
+    private const val SELF_GRANT_CAP_MS = 4_000L
+
+    /** A phone that refused the grant is not asked again on every connect, only after this. */
+    private const val SELF_GRANT_RETRY_MS = 30_000L
+
+    @Volatile
+    private var nextSelfGrantAt = 0L
+
     private const val LOOPBACK_HOST = "127.0.0.1"
 
     /**
@@ -123,7 +132,8 @@ object AdbShell {
         AppLogger.w(
             TAG,
             "$what: another connect still holds the ADB connect lock after ${CONNECT_ENTRY_WAIT_MS}ms " +
-                "(held by ${holder ?: "a thread that has just left"}) — giving up on this attempt instead of waiting forever",
+                "(held by ${holder ?: "a thread that has just left"}) — giving up on this attempt instead of waiting forever. " +
+                "It is at:\n${connectLock.ownerStack()}",
         )
     }
 
@@ -617,6 +627,19 @@ object AdbShell {
      */
     fun openShell(context: Context, command: String): AdbStream =
         AdbConnectionManager.getInstance(context).openStream("shell:$command")
+
+    /**
+     * Runs [command] and returns everything it printed, or null when it did not finish within [capMs]. Use this
+     * instead of reading a shell directly wherever a lock is held: a dead connection may never deliver an EOF.
+     */
+    fun readShellBounded(context: Context, command: String, capMs: Long): String? {
+        val stream = java.util.concurrent.atomic.AtomicReference<AdbStream?>()
+        return BoundedWork.run("cv-shell-read", capMs, onTimeout = { stream.get()?.close() }) {
+            openShell(context, command).also { stream.set(it) }.use { s ->
+                s.openInputStream().bufferedReader().use { it.readText() }
+            }
+        }
+    }
 
     /**
      * Polls a trivial shell round-trip until adbd actually answers, or [timeoutMs] elapses.
@@ -1210,11 +1233,17 @@ object AdbShell {
         // READ the command's output, don't just drain it: several OEMs refuse a grant from the shell, and the
         // refusal arrives as a SecurityException on this stream. Without it, a user whose phone blocks the
         // grant saw "setup done" and a recorder that never worked, with nothing anywhere naming the cause.
+        //
+        // BOUNDED: this runs while [connectLock] is held. On a phone that refuses the grant (HyperOS) it runs on
+        // every connect, and a connection that dies during the read never delivers an EOF. Unbounded, that parked
+        // the holder for good: seen on a Xiaomi 14 Pro (Android 17) after a reboot on 2026-12-30, where every later
+        // relaunch gave up behind the lock and calls were not recorded.
+        val now = SystemClock.elapsedRealtime()
+        if (now < nextSelfGrantAt) return
+        nextSelfGrantAt = now + SELF_GRANT_RETRY_MS
         val output = runCatching {
-            val pkg = context.packageName
-            openShell(context, "pm grant $pkg android.permission.WRITE_SECURE_SETTINGS").use { s ->
-                s.openInputStream().bufferedReader().use { it.readText() }
-            }
+            readShellBounded(context, "pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS", SELF_GRANT_CAP_MS)
+                ?: "".also { AppLogger.w(TAG, "Self-grant of WRITE_SECURE_SETTINGS got no answer within ${SELF_GRANT_CAP_MS}ms; carrying on without it") }
         }.onFailure { AppLogger.w(TAG, "Self-grant of WRITE_SECURE_SETTINGS failed: ${it.message}") }
             .getOrDefault("")
         // The read-back is the only proof: a grant can print nothing and still not land (reported on HyperOS).

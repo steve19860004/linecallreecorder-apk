@@ -65,7 +65,7 @@ object DeviceInfo {
         ) == VivoInAppRecording.ABSENT
 
     /** Reads a system property via the hidden `SystemProperties.get` (reflection); "" when unreadable. */
-    private fun systemProperty(key: String): String = runCatching {
+    internal fun systemProperty(key: String): String = runCatching {
         Class.forName("android.os.SystemProperties")
             .getMethod("get", String::class.java)
             .invoke(null, key) as? String ?: ""

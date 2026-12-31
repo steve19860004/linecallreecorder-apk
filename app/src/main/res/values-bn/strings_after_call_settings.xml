@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">আমাকে জিজ্ঞেস করুন: রাখব না মুছব</string>
     <string name="settings_after_call_mode_keep_desc">প্রতিটি রেকর্ডিং রাখা হয়, আগের মতোই।</string>
     <string name="settings_after_call_mode_ask_desc">প্রতিটি রেকর্ড করা কলের পরে একটি নোটিফিকেশন জিজ্ঞেস করে রাখবেন কিনা। আপনি উত্তর না দেওয়া পর্যন্ত এটি Drive-এ কপি হয় না বা নিজে থেকে ট্রান্সক্রাইব হয় না।</string>
-    <string name="settings_after_call_needs_notifications">জিজ্ঞেস করতে CallVault-এর নোটিফিকেশন দরকার। সেগুলো চালু করুন, তাহলে জিজ্ঞেস করা চালু হবে।</string>
+    <string name="settings_after_call_needs_notifications">জিজ্ঞেস করতে LineCallRecorder-এর নোটিফিকেশন দরকার। সেগুলো চালু করুন, তাহলে জিজ্ঞেস করা চালু হবে।</string>
     <string name="settings_after_call_style_label">কীভাবে জিজ্ঞেস করবে</string>
     <string name="settings_after_call_style_notification">নোটিফিকেশন</string>
     <string name="settings_after_call_style_popup">স্ক্রিনের উপরে পপ-আপ</string>

@@ -126,7 +126,7 @@ val extractLibphonenumberMetadata = tasks.register<ExtractMetadataTask>("extract
 // that would destroy the device's ADB pairing — so a versionCode that goes backwards is not a
 // cosmetic mistake, it strands that device on the old build.
 val ciVersionCode = providers.gradleProperty("versionCode").map { it.toIntOrNull() }.orElse(50000)
-val ciVersionName = providers.gradleProperty("versionName").orElse("5.0.0")
+val ciVersionName = providers.gradleProperty("versionName").orElse("5.2.0")
 val ciBuildNumber = providers.gradleProperty("ciBuildNumber").orElse("Local")
 
 // -PisolateTestApp builds the debug variant under its own applicationId so instrumented tests can be
@@ -150,7 +150,8 @@ android {
 
         // arm64 only. Every device this app can run on (minSdk 30, and the ADB-over-binder daemon it
         // depends on) is arm64, and shipping one ABI keeps the APK small.
-        ndk { abiFilters += "arm64-v8a" }
+        // -PemulatorAbi adds x86_64 for the screenshot job on CI only.
+        ndk { abiFilters += if (providers.gradleProperty("emulatorAbi").isPresent) listOf("arm64-v8a", "x86_64") else listOf("arm64-v8a") }
 
         // Instrumented tests. Added with on-device transcription: the JNI bridge to whisper.cpp
         // cannot be verified by a JVM unit test, and a wrong language parameter or a mismatched
@@ -285,7 +286,7 @@ android {
             // Some tests read source files (ModeAwareUiTest scans the UI for a cached privileged mode).
             // Declared as inputs so a source-only change re-runs them instead of being "up to date".
             all {
-                it.inputs.dir("src/main/java/com/baba/callvault/ui")
+                it.inputs.dir("src/main/java/com/steve/linecallrec/ui")
                 // conscrypt-android on the test classpath has no Linux host library, so Robolectric's default
                 // Conscrypt install failed 472 tests on GitHub's ubuntu runners (found by the frce552-collab fork,
                 // 2026-11-08). macOS passes either way. No test needs Conscrypt.

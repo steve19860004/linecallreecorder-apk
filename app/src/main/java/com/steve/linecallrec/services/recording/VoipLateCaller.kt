@@ -50,8 +50,8 @@ object VoipLateCaller {
      * made [CONFIRM_DELAY_MS] later, needed only when [first] is switched off. A wrong lookup must not
      * discard a call the user wanted, so a switched-off app needs both lookups to agree.
      */
-    fun verdict(first: String, second: String?, excluded: Set<String>): LateAppVerdict = when {
-        VoipAppPolicy.shouldRecord(first, excluded) -> LateAppVerdict.RECORD
+    fun verdict(first: String, second: String?, recorded: Set<String>): LateAppVerdict = when {
+        VoipAppPolicy.shouldRecord(first, recorded) -> LateAppVerdict.RECORD
         second == first -> LateAppVerdict.DISCARD
         else -> LateAppVerdict.UNSURE
     }

@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.screens
 
+import com.steve.linecallrec.data.Features
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.animateColorAsState
@@ -287,7 +288,7 @@ internal fun wizardSteps(usesDrive: Boolean, usesEmbeddedAdb: Boolean): List<Wiz
     // Follows the recording's own life: captured, encoded, named, and then read. It is unconditional
     // because transcription needs nothing from ADB — it is the one flagship feature a fresh install
     // would otherwise never hear about, since the What's New dialog only fires after an *update*.
-    add(WizardStep.TRANSCRIPTION)
+    if (Features.TRANSCRIPTION) add(WizardStep.TRANSCRIPTION)
     add(WizardStep.UPDATES)
 }
 

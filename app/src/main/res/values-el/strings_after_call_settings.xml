@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Ρώτα με: διατήρηση ή διαγραφή</string>
     <string name="settings_after_call_mode_keep_desc">Κάθε ηχογράφηση διατηρείται, όπως πάντα.</string>
     <string name="settings_after_call_mode_ask_desc">Μετά από κάθε ηχογραφημένη κλήση, μια ειδοποίηση ρωτά αν θα τη διατηρήσετε. Μέχρι να απαντήσετε, δεν αντιγράφεται στο Drive ούτε απομαγνητοφωνείται αυτόματα.</string>
-    <string name="settings_after_call_needs_notifications">Η ερώτηση χρειάζεται ειδοποιήσεις από το CallVault. Επιτρέψτε τες και η ερώτηση ενεργοποιείται.</string>
+    <string name="settings_after_call_needs_notifications">Η ερώτηση χρειάζεται ειδοποιήσεις από το LineCallRecorder. Επιτρέψτε τες και η ερώτηση ενεργοποιείται.</string>
     <string name="settings_after_call_style_label">Τρόπος ερώτησης</string>
     <string name="settings_after_call_style_notification">Ειδοποίηση</string>
     <string name="settings_after_call_style_popup">Αναδυόμενο παράθυρο στην οθόνη</string>

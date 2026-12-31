@@ -59,6 +59,8 @@ internal class VoipCaptureSession(
     private val outFd: ParcelFileDescriptor,
     /** The user asked to keep each side on its own channel (#74); mono when the encoder cannot. */
     private val keepStereo: Boolean = false,
+    /** Raise the user's own voice to the other party's level; see [NearLeveler]. */
+    private val boostNear: Boolean = true,
 ) : RecordingSession {
 
     /** Channels actually encoded. Settled in [startInternal] before the mux thread starts. */
@@ -91,6 +93,8 @@ internal class VoipCaptureSession(
     @Volatile private var syncSummary: String = ""
 
     override fun captureDiagnostics(): String = syncSummary
+
+    private val leveler = NearLeveler(boostNear)
 
     private val ledger = VoipSyncLedger(SAMPLE_RATE, CHUNK_FRAMES)
 
@@ -371,6 +375,12 @@ internal class VoipCaptureSession(
                 runCatching { speakers.accept(stereo, stereo.size) }
                     .onFailure { AppLogger.w(TAG, "Speaker turn detection failed: ${it.message}") }
 
+                // After the speaker detector, which compares the two sides as they were captured, and before
+                // the encoder: the bare mic is far quieter than the voice the app plays. The far level is read
+                // before alignment, like farPeak above.
+                leveler.measure(n, f, CHUNK_BYTES)
+                leveler.applyTo(stereo, stereo.size)
+
                 // Stereo output (#74) keeps L=near/R=far as built; otherwise mix to mono as always.
                 val (buf, len) = if (encodeChannels == StereoBitRate.STEREO) {
                     stereo to stereo.size
@@ -415,7 +425,8 @@ internal class VoipCaptureSession(
             if (inIdx >= 0) enc.queueInputBuffer(inIdx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
             drainEncoder(enc, mux, info, muxerStarted, drainToEos = true)
             AppLogger.i(TAG, "VoIP capture finished: ${totalFrames / SAMPLE_RATE}s, $substituted silence-filled chunks, farPartyHeard=$farPartyHeard")
-            syncSummary = ledger.summary(totalFrames, System.nanoTime() - startedNanos)
+            syncSummary = ledger.summary(totalFrames, System.nanoTime() - startedNanos) +
+                " | farHeard=$farPartyHeard seconds=${totalFrames / SAMPLE_RATE} " + leveler.summary()
             AppLogger.i(TAG, syncSummary)
             if (!farPartyHeard) {
                 AppLogger.w(TAG, "Far party was never audible — this app blocks capture, or the OEM did not attach the call to our mix")

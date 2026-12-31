@@ -49,6 +49,13 @@ enum class ReadinessNotice {
     /** USB debugging keeps adbd up, but nothing to dial without Wi-Fi: no armed off-Wi-Fi listener. */
     NEEDS_WIFI_TO_RESTART,
 
+    /**
+     * Wireless debugging is off, nothing else can be dialled, and the phone never gave the app the grant to switch
+     * it on itself. The normal state after every restart on a Xiaomi without "USB debugging (Security settings)":
+     * only the user can turn it on, and pairing again is not needed.
+     */
+    NEEDS_WD_SWITCH,
+
     /** The user switched Wireless debugging off and it is needed; CallVault respects that by default. */
     WD_OFF_BY_USER,
 
@@ -86,6 +93,7 @@ enum class ReadinessNotice {
             // nothing the switches offer can bring the recorder back.
             pairingLost -> PAIRING_LOST
             usbDebugging.isOff && !wirelessDebuggingOn && !hasGrant -> NO_DEBUGGING
+            !wirelessDebuggingOn && !hasGrant && !loopbackArmed -> NEEDS_WD_SWITCH
             // Needed only when nothing else can be dialled: USB debugging with an armed listener restarts
             // the recorder without it, and an unarmed listener CallVault may borrow the switch to re-arm
             // is not a dead end either — saying it is, is what deadlocked a phone after a reboot on
@@ -138,6 +146,7 @@ object ReadinessNoticeText {
         ReadinessNotice.NEEDS_WIFI,
         ReadinessNotice.NEEDS_WIFI_TO_RESTART,
         ReadinessNotice.WD_OFF_BY_USER,
+        ReadinessNotice.NEEDS_WD_SWITCH,
         ReadinessNotice.PAIRING_LOST,
         ReadinessNotice.STUCK -> R.string.notif_readiness_down_title
     }
@@ -147,6 +156,7 @@ object ReadinessNoticeText {
         ReadinessNotice.READY -> R.string.notif_readiness_ready_text
         ReadinessNotice.READY_OFFLINE_PAUSED -> R.string.notif_readiness_offline_paused_text
         ReadinessNotice.WD_OFF_BY_USER -> R.string.notif_readiness_wd_off_by_user_text
+        ReadinessNotice.NEEDS_WD_SWITCH -> R.string.uni_wd_off_text
         ReadinessNotice.STARTING -> R.string.notif_readiness_starting_text
         ReadinessNotice.NO_DEBUGGING -> R.string.notif_readiness_no_debugging_text
         ReadinessNotice.NEEDS_WIFI -> R.string.notif_readiness_needs_wifi_text

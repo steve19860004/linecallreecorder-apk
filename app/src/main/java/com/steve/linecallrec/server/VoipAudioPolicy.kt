@@ -152,12 +152,13 @@ internal object VoipAudioPolicy {
         val p = policy ?: run { AppLogger.w(TAG, "createSink with no armed policy"); return null }
         val m = mix ?: return null
         val normal = runCatching {
+            if (BypassedAudioRecord.isForced) throw NullPointerException("forced")
             val policyCls = Class.forName("android.media.audiopolicy.AudioPolicy")
             val mixCls = Class.forName("android.media.audiopolicy.AudioMix")
             policyCls.getMethod("createAudioRecordSink", mixCls).invoke(p, m) as AudioRecord?
         }
         val ar = normal.getOrElse { error ->
-            if (!VendorConstructorCrash.matches(error)) {
+            if (!BypassedAudioRecord.isForced && !VendorConstructorCrash.matches(error)) {
                 AppLogger.e(TAG, "createSink failed: ${error.message}", error)
                 return null
             }

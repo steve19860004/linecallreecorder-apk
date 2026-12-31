@@ -17,6 +17,7 @@ import android.os.Build
 import androidx.documentfile.provider.DocumentFile
 import com.steve.linecallrec.R
 import com.steve.linecallrec.data.AppPreferences
+import com.steve.linecallrec.data.voip.CallCheck
 import com.steve.linecallrec.data.health.CallOutcome
 import com.steve.linecallrec.data.health.CallOutcomes
 import com.steve.linecallrec.data.health.Prerequisite
@@ -166,7 +167,7 @@ object VoipRecordingCoordinator {
         // first would tell the user off for getting exactly what they configured. This used to sit
         // BELOW the folder check, so an excluded app still produced "an app call was not recorded"
         // whenever the folder was unwritable (issue #29).
-        if (!VoipAppPolicy.shouldRecord(callPackage, prefs.getVoipExcludedPackages())) {
+        if (!VoipAppPolicy.shouldRecord(callPackage, prefs.getVoipRecordedPackages())) {
             // Not reportMissed(): this is not a miss. The user asked for this app to be left alone,
             // and telling them off for getting what they configured is how a warning becomes noise.
             AppLogger.i(TAG, "Not recording this call: $callPackage is switched off for recording.")
@@ -197,6 +198,8 @@ object VoipRecordingCoordinator {
 
         val started = runCatching {
             DaemonStereo.request(service, prefs.getRecordStereo()) { AppLogger.w(TAG, it) }
+            runCatching { service.setNearBoost(prefs.isNearBoostEnabled()) }
+                .onFailure { AppLogger.w(TAG, "Recorder cannot raise the near voice (older build?): ${it.message}") }
             service.startVoipRecording(codec.cliKey, bitRate, saf.descriptor)
         }.onFailure { AppLogger.e(TAG, "startVoipRecording threw: ${it.message}", it) }.getOrDefault(false)
 
@@ -380,15 +383,15 @@ object VoipRecordingCoordinator {
             val service = RecorderConnection.service ?: return@launch
             val pkg = runCatching { resolveCallPackage(context, service, "late") }.getOrNull() ?: continue
             if (!recording) return@launch
-            val excluded = AppPreferences(context).getVoipExcludedPackages()
+            val recorded = AppPreferences(context).getVoipRecordedPackages()
             // A switched-off app costs the whole call, so it is looked up a second time first.
-            val second = if (VoipAppPolicy.shouldRecord(pkg, excluded)) null else {
+            val second = if (VoipAppPolicy.shouldRecord(pkg, recorded)) null else {
                 delay(VoipLateCaller.CONFIRM_DELAY_MS)
                 elapsed += VoipLateCaller.CONFIRM_DELAY_MS
                 if (!recording) return@launch
                 runCatching { resolveCallPackage(context, service, "late") }.getOrNull()
             }
-            when (VoipLateCaller.verdict(pkg, second, excluded)) {
+            when (VoipLateCaller.verdict(pkg, second, recorded)) {
                 VoipLateCaller.LateAppVerdict.UNSURE -> {
                     AppLogger.i(TAG, "Call app looked like $pkg (switched off), then $second; recording on, asking again later")
                     continue
@@ -732,7 +735,10 @@ object VoipRecordingCoordinator {
         runCatching { RecorderConnection.service?.captureDiagnostics() }
             .getOrNull()
             ?.takeIf { it.isNotBlank() }
-            ?.let { AppLogger.i(TAG, "App-call capture health: $it") }
+            ?.let {
+                AppLogger.i(TAG, "App-call capture health: $it")
+                CallCheck.parse(it, System.currentTimeMillis())?.let { check -> AppPreferences(context).setLastCallCheck(check) }
+            }
 
         // A recording where the far party was never audible is one-sided. Say so now rather than let it
         // be discovered weeks later — the app may have opted out of capture, or this OEM build may not
@@ -755,6 +761,7 @@ object VoipRecordingCoordinator {
             return
         }
         if (!wroteAnything) {
+            AppPreferences(context).setLastCallCheck(CallCheck.notStarted(System.currentTimeMillis()))
             AppLogger.w(TAG, "VoIP capture never started — nothing was recorded (the recorder's reason is logged above)")
         } else if (!farHeard) {
             logOneSidedDiagnostics()

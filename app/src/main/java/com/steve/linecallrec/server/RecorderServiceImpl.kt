@@ -52,6 +52,9 @@ open class RecorderServiceImpl(private val apkPath: String) : IRecorderService.S
      */
     private val encodeStereoNext = AtomicBoolean(false)
 
+    /** Set by [setNearBoost] before each app-call start; on unless the app says otherwise. */
+    @Volatile private var nearBoost = true
+
     /** The active session, owned by the worker thread; null between recordings. */
     @Volatile private var session: RecordingSession? = null
 
@@ -303,7 +306,7 @@ open class RecorderServiceImpl(private val apkPath: String) : IRecorderService.S
         // Heavy setup off the binder thread, matching startRecording.
         workerHandler.post {
             val active = runCatching {
-                VoipCaptureSession(codecEnum, bitRate, outFd, keepStereo = stereo).also { it.start(); lastVoipSession = it }
+                VoipCaptureSession(codecEnum, bitRate, outFd, keepStereo = stereo, boostNear = nearBoost).also { it.start(); lastVoipSession = it }
             }.onFailure { AppLogger.e(TAG, "startVoipRecording failed: ${it.message}", it) }.getOrNull()
             if (active != null) {
                 session = active
@@ -360,6 +363,19 @@ open class RecorderServiceImpl(private val apkPath: String) : IRecorderService.S
 
     override fun setEncodeStereo(stereo: Boolean) {
         encodeStereoNext.set(stereo)
+    }
+
+    private val guardian by lazy {
+        val thread = HandlerThread("app-guardian").apply { start() }
+        AppGuardian(android.os.Handler(thread.looper)) { asBinder() }
+    }
+
+    override fun guardApp(appToken: android.os.IBinder?) {
+        guardian.watch(appToken)
+    }
+
+    override fun setNearBoost(enabled: Boolean) {
+        nearBoost = enabled
     }
 
     /** Takes the stereo request for the start that is about to run, leaving mono for any later one. */

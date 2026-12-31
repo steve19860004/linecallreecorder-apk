@@ -19,6 +19,8 @@ import androidx.core.app.NotificationManagerCompat
 import com.steve.linecallrec.MainActivity
 import com.steve.linecallrec.ui.navigation.NotificationDestination
 import com.steve.linecallrec.R
+import com.steve.linecallrec.services.recording.ReadinessNotice
+import com.steve.linecallrec.services.recording.ReadinessNoticeText
 import com.steve.linecallrec.data.AppPreferences
 import com.steve.linecallrec.data.StorageTarget
 import com.steve.linecallrec.data.recordings.RecordingCatalog
@@ -58,6 +60,43 @@ object SilentFailureNotifier {
     private const val ID_PAIRING_LOST = 4719
     private const val ID_CUT_OFF_SAVED = 4723
     private const val ID_TURNED_OFF_FOR_ANDROID = 4724
+    private const val ID_WIRELESS_DEBUGGING_OFF = 4725
+
+    /** True once the current outage was announced, so a dismissed warning is not posted again every minute. */
+    @Volatile
+    private var wirelessDebuggingOffShown = false
+
+    /** Wireless debugging is off and only the user can turn it on. The tap opens Developer options at the switch. */
+    fun warnWirelessDebuggingOff(context: Context) {
+        if (wirelessDebuggingOffShown) return
+        wirelessDebuggingOffShown = true
+        post(
+            context,
+            id = ID_WIRELESS_DEBUGGING_OFF,
+            title = context.getString(R.string.uni_wd_off_title),
+            text = context.getString(R.string.uni_wd_off_text),
+            tap = wirelessDebuggingSettings(context),
+        )
+    }
+
+    fun clearWirelessDebuggingOff(context: Context) {
+        wirelessDebuggingOffShown = false
+        clear(context, ID_WIRELESS_DEBUGGING_OFF)
+    }
+
+    fun wirelessDebuggingSettings(context: Context): PendingIntent {
+        val key = "toggle_adb_wireless"
+        return PendingIntent.getActivity(
+            context,
+            ID_WIRELESS_DEBUGGING_OFF,
+            Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                putExtra(":settings:fragment_args_key", key)
+                putExtra(":settings:show_fragment_args", android.os.Bundle().apply { putString(":settings:fragment_args_key", key) })
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
 
     /**
      * The recorder could not be started. Posted from the boot path, where a failure is invisible.
@@ -69,6 +108,11 @@ object SilentFailureNotifier {
      * a ten-second fix sound like a trip home.
      */
     fun warnRecorderUnavailable(context: Context) {
+        // On Wi-Fi already, but the phone turned the switch off at the restart: "join a Wi-Fi network" would be wrong.
+        if (ReadinessNoticeText.current(context, ready = false) == ReadinessNotice.NEEDS_WD_SWITCH) {
+            warnWirelessDebuggingOff(context)
+            return
+        }
         // The advice has to match the mode, the same rule the empty-file warning already follows.
         // Telling a Shizuku user to join a Wi-Fi network sends them to a setting they have never
         // touched and do not need, and away from the one thing that is actually actionable: whether
@@ -246,7 +290,7 @@ object SilentFailureNotifier {
     // POST_NOTIFICATIONS is checked explicitly rather than relying on notify()'s silent no-op, which
     // is also what satisfies the MissingPermission lint check.
     @SuppressLint("MissingPermission")
-    private fun post(context: Context, id: Int, title: String, text: String) {
+    private fun post(context: Context, id: Int, title: String, text: String, tap: PendingIntent? = null) {
         createChannel(context)
         val open = PendingIntent.getActivity(
             context,
@@ -274,7 +318,7 @@ object SilentFailureNotifier {
             // The text is a sentence or two and matters more than most; collapsed to one line it
             // would lose the part that says what to actually do about it.
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-            .setContentIntent(open)
+            .setContentIntent(tap ?: open)
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

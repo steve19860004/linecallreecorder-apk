@@ -6,7 +6,7 @@
     <string name="settings_after_call_mode_ask">Chiedimi: tenere o eliminare</string>
     <string name="settings_after_call_mode_keep_desc">Ogni registrazione viene tenuta, come sempre.</string>
     <string name="settings_after_call_mode_ask_desc">Dopo ogni chiamata registrata, una notifica chiede se tenerla. Finché non rispondi, non viene copiata su Drive né trascritta automaticamente.</string>
-    <string name="settings_after_call_needs_notifications">Per chiedere, CallVault ha bisogno delle notifiche. Consentile e Chiedi si attiva.</string>
+    <string name="settings_after_call_needs_notifications">Per chiedere, LineCallRecorder ha bisogno delle notifiche. Consentile e Chiedi si attiva.</string>
     <string name="settings_after_call_style_label">Come chiedere</string>
     <string name="settings_after_call_style_notification">Notifica</string>
     <string name="settings_after_call_style_popup">Finestra sopra lo schermo</string>

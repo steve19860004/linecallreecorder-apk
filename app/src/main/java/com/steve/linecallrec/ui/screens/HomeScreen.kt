@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.screens
 
+import com.steve.linecallrec.data.Features
 import com.steve.linecallrec.ui.common.CallShareSheet
 import com.steve.linecallrec.data.share.ShareableCalls
 import com.steve.linecallrec.data.share.ShareableCall
@@ -1045,22 +1046,6 @@ fun HomeScreen(
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SupportPill(onClick = { showSupport = true })
-                // Where the Telegram card goes when the user long-presses it away — moved, not dismissed,
-                // because someone who tucks it away has usually joined and may still want the way back.
-                // Long-pressing here undoes it, which is the only way back: nothing else mentions it.
-                // Main screen only: on the pages it crowded the title row, and with a long title pushed
-                // the settings icon off screen (OP9, 2026-10-21).
-                if (communityTucked && section == HomeSection.Hub) {
-                    Spacer(Modifier.width(8.dp))
-                    CommunityPill(
-                        onClick = { context.openTelegramGroup() },
-                        onLongClick = {
-                            preferences.setCommunityTucked(false)
-                            communityTucked = false
-                            Toast.makeText(context, R.string.home_community_restored_hint, Toast.LENGTH_SHORT).show()
-                        },
-                    )
-                }
             }
         }
     }
@@ -1114,7 +1099,7 @@ fun HomeScreen(
                     val grantBlockedBy by produceState<ShellGrantGate.OemGate?>(null, uiState.status) {
                         value = if (uiState.status != HomeViewModel.HomeStatus.UPDATE_REGRANT_NEEDED) null else withContext(Dispatchers.IO) {
                             if (ShellGrantGate.shouldAdvise(AdbShell.shellGrantState(context), AdbShell.hasWriteSecureSettings(context))) {
-                                AdbShell.oemGate(context)
+                                AdbShell.oemGate(context).takeIf { it != ShellGrantGate.OemGate.XIAOMI }
                             } else {
                                 null
                             }
@@ -1131,6 +1116,7 @@ fun HomeScreen(
                             }
                             // The same pairing flow as setup: its notification takes the code, and Wireless
                             // debugging's page is where "Pair device with pairing code" lives (issue #43).
+                            HomeViewModel.HomeStatus.WIRELESS_DEBUGGING_OFF -> { { context.openWirelessDebugging() } }
                             HomeViewModel.HomeStatus.PAIRING_LOST -> {
                                 {
                                     AdbPairingService.start(context)
@@ -1141,6 +1127,8 @@ fun HomeScreen(
                         },
                         onSetRecordingState = { viewModel.setRecordingState(it) },
                     )
+                    CallTestCard()
+                    BrandGuideCard()
                     if (uiState.usbScreenLockRisk) {
                         UsbReliabilityAdvisoryCard(
                             fixing = uiState.usbFixInProgress,
@@ -2384,7 +2372,7 @@ private fun FullReleaseNotesLink() {
 }
 
 /** The releases page rather than one tag, so it keeps working for whatever version is installed. */
-private const val RELEASE_NOTES_URL = "https://github.com/madkongo/CallVault/releases"
+private const val RELEASE_NOTES_URL = "https://github.com/steve19860004/linecallreecorder-apk/releases"
 
 /**
  * Dismissable confirmation shown once after an update lands ("CallVault updated to X.Y.Z"). Uses a
@@ -2654,6 +2642,7 @@ private fun HeroStatusCard(
         HomeViewModel.HomeStatus.PAIRING_LOST -> CvTone.Error
         // Error, not Warning: the recorder is down and the next call will be missed.
         HomeViewModel.HomeStatus.RECOVERY_STUCK -> CvTone.Error
+        HomeViewModel.HomeStatus.WIRELESS_DEBUGGING_OFF -> CvTone.Error
         // Error for the same reason: with Shizuku stopped nothing can record, and it stops on every
         // reboot — this is the state a Shizuku user will meet most often and must not read as cosmetic.
         HomeViewModel.HomeStatus.SHIZUKU_NOT_READY -> CvTone.Error
@@ -2670,6 +2659,7 @@ private fun HeroStatusCard(
         HomeViewModel.HomeStatus.UPDATE_REGRANT_NEEDED -> stringResource(R.string.home_hero_pill_update_regrant)
         HomeViewModel.HomeStatus.PAIRING_LOST -> stringResource(R.string.home_hero_pill_recovery_stuck)
         HomeViewModel.HomeStatus.RECOVERY_STUCK -> stringResource(R.string.home_hero_pill_recovery_stuck)
+        HomeViewModel.HomeStatus.WIRELESS_DEBUGGING_OFF -> stringResource(R.string.home_hero_pill_recovery_stuck)
         HomeViewModel.HomeStatus.SHIZUKU_NOT_READY -> stringResource(R.string.home_hero_pill_shizuku)
         HomeViewModel.HomeStatus.STOPPED -> stringResource(R.string.home_hero_pill_stopped)
         HomeViewModel.HomeStatus.STARTING -> stringResource(R.string.home_hero_pill_starting)
@@ -3677,6 +3667,7 @@ private fun RecordingRow(
             } else {
                 // One slot, four meanings: transcribe, in progress, read, retry. Placed before the
                 // overflow menu so the common action is the easier reach.
+                if (Features.TRANSCRIPTION) {
                 TranscriptActionButton(
                     status = transcriptStatus,
                     onTranscribe = onTranscribe,
@@ -3685,6 +3676,7 @@ private fun RecordingRow(
                     modifier = Modifier.size(ROW_ACTION_SIZE),
                     percent = transcriptPercent
                 )
+                }
                 RecordingRowMenu(
                     // Share the device copy when there is one: it needs no network to read, and for a
                     // BOTH row the two copies are the same audio.

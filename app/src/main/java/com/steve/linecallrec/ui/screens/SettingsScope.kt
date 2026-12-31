@@ -8,6 +8,7 @@
 
 package com.steve.linecallrec.ui.screens
 
+import com.steve.linecallrec.data.Features
 import com.steve.linecallrec.data.StorageTarget
 import com.steve.linecallrec.ui.navigation.HomeSection
 
@@ -82,7 +83,7 @@ object SettingsGroups {
     private val SUMMARIES = listOf(SettingsGroup.SUMMARIES)
 
     /** Every setting, nothing lost: each page's groups, then the app-wide ones. */
-    private val ALL = RECORDINGS + TRANSCRIPTS + SUMMARIES + listOf(
+    private val ALL = RECORDINGS + (if (Features.TRANSCRIPTION) TRANSCRIPTS + SUMMARIES else emptyList()) + listOf(
         SettingsGroup.APP,
         SettingsGroup.HELP_AND_ABOUT,
     )
@@ -117,11 +118,11 @@ object SettingsGroups {
             "IgnoreCrossCountryIncomingRow", "IgnoreCrossCountryOutgoingRow", "VoipIgnoreContactsRow",
             "MinDurationRow",
         )
-        SettingsGroup.SOUND_AND_NAMES -> listOf("AudioSection", "FileNameTemplateRow", "SimLabelRow")
+        SettingsGroup.SOUND_AND_NAMES -> listOf("NearBoostRow", "AudioSection", "FileNameTemplateRow", "SimLabelRow")
         SettingsGroup.SAVE_AND_SYNC -> listOf(
             "StorageTargetRow", "RecordingFolderRow", "DriveFolderRow", "UploadScheduleSubSection",
-            "HideRecordingsRow", "MetadataFileRow", "TranscriptSidecarRow",
-        )
+            "HideRecordingsRow", "MetadataFileRow",
+        ) + if (Features.TRANSCRIPTION) listOf("TranscriptSidecarRow") else emptyList()
         SettingsGroup.CLEANING_UP -> listOf("RetentionPolicyRows", "MergeSubSection")
         SettingsGroup.CONNECTION -> listOf("ConnectionRows")
         SettingsGroup.MODEL_AND_LANGUAGE -> listOf(
@@ -142,7 +143,7 @@ object SettingsGroups {
      */
     fun settingKeysOf(group: SettingsGroup): List<String> = when (group) {
         SettingsGroup.CALLS_TO_RECORD -> listOf(
-            "carrier_recording_enabled", "voip_recording_enabled", "voip_recording", "voip_excluded_packages",
+            "carrier_recording_enabled", "voip_recording_enabled", "voip_recording", "voip_recorded_packages",
             "auto_record_incoming", "auto_record_outgoing", "record_from_answer", "voip_auto_start",
             "vibration_enabled", "after_call_mode", "after_call_ask_style", "after_call_unanswered",
         )
@@ -153,7 +154,7 @@ object SettingsGroups {
             "ignore_anonymous_incoming", "ignore_cross_country_incoming", "ignore_cross_country_outgoing",
             "voip_apply_ignored_contacts", "min_duration_seconds",
         )
-        SettingsGroup.SOUND_AND_NAMES -> listOf("audio_source", "audio_codec", "audio_bitrate", "record_stereo", "file_name_template", "show_sim_label")
+        SettingsGroup.SOUND_AND_NAMES -> listOf("audio_source", "audio_codec", "audio_bitrate", "record_stereo", "near_boost", "file_name_template", "show_sim_label")
         SettingsGroup.SAVE_AND_SYNC -> listOf(
             "storage_target", "recording_folder_uri", "drive_folder_uri",
             "sync_schedule_mode", "sync_time_hour", "sync_time_minute", "sync_day_of_week",
@@ -198,6 +199,7 @@ object SaveAndSyncRows {
     fun visibleRows(target: StorageTarget): List<SaveAndSyncRow> = SaveAndSyncRow.entries.filter { row ->
         when (row) {
             SaveAndSyncRow.DRIVE_FOLDER, SaveAndSyncRow.UPLOAD_SCHEDULE -> uploads(target)
+            SaveAndSyncRow.TRANSCRIPT_SIDECAR -> Features.TRANSCRIPTION
             else -> true
         }
     }
